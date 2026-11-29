@@ -30,11 +30,14 @@ These come from the published privacy policy and the council's language rules. B
 
 ## Language rules (German copy)
 
-- Responsibility of the council is **„die Stadt“**, never „die Region“ or „TechnologieRegion“ (exception: where members come from, and the TechnologieRegion Karlsruhe e. V. in the Leitbild).
-- Advice is always **mutual**: „Rat und Stadt beraten sich gegenseitig“, „gegenseitige Beratung“. Never one-sided „der Rat berät die Stadt“ in new text.
+- Responsibility of the council is the city, never „die Region“ or „TechnologieRegion“ (exception: where members come from, and the TechnologieRegion Karlsruhe e. V. in the Leitbild).
+- Since November 2026 (request of Dezernat 4 via the Presse- und Informationsamt) the website copy says **„Stadtverwaltung“** wherever it means the city as counterpart of the council, e.g. „beraten sich mit der Stadtverwaltung“. „Stadtspitze“ stays where Oberbürgermeister and Wirtschaftsbürgermeisterin are meant. Leitbild, Satzung and the vision quote keep their adopted wording.
+- Advice is always **mutual**: „Rat und Stadtverwaltung beraten sich gegenseitig“, „gegenseitige Beratung“. Never one-sided „der Rat berät die Stadt“ in new text.
 - The group is always „27 Entscheidungsträgerinnen und Entscheidungsträger aus Wirtschaft, Wissenschaft und gesellschaftlichen Institutionen“.
 - The vision is quoted verbatim: „Karlsruhe gehört 2035 zu den führenden Wirtschafts- und Wissenschaftsstandorten Deutschlands und zeigt, wie Wirtschaft, Wissenschaft, Gesellschaft und Stadt gemeinsam Transformation gestalten.“
-- Role of the city leadership as guests: „Sie bringen Themen der Stadt ein und beraten in den Sitzungen mit.“
+- Role of the city leadership as guests: „Sie bringen Themen der Stadtverwaltung ein und beraten in den Sitzungen mit.“
+- Contact section names the Presse- und Informationsamt only with its function mailbox (marke@pia.karlsruhe.de). Never publish personal e-mail addresses of city staff.
+- Portraits only with a credit line under the image and in the Impressum. Show photos in a section only when every person in it has one; otherwise keep the initials.
 - Third member group is „Kammern, Verbände, Zivilgesellschaften“. Never write „Sonstige …“.
 - Guest lists start with Oberbürgermeister and Wirtschaftsbürgermeisterin, then alphabetical.
 - Do not state who is *not* allowed to do something (e.g. who does not chair). Refer to the Satzung instead.

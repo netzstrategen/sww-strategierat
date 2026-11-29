@@ -252,12 +252,16 @@
     {
       "name": "Frank Mentrup",
       "institution": "Stadt Karlsruhe",
-      "funktion": "Oberbürgermeister"
+      "funktion": "Oberbürgermeister",
+      "foto": "/img/stadtspitze/mentrup",
+      "bildnachweis": "Monika Müller-Gmelin, Stadt Karlsruhe"
     },
     {
       "name": "Gabriele Luczak-Schwarz",
       "institution": "Stadt Karlsruhe",
-      "funktion": "Wirtschaftsbürgermeisterin"
+      "funktion": "Wirtschaftsbürgermeisterin",
+      "foto": "/img/stadtspitze/luczak-schwarz",
+      "bildnachweis": "Monika Müller-Gmelin, Stadt Karlsruhe"
     }
   ],
   "stand": "28.09.2026"

@@ -2,7 +2,7 @@
 import '../styles/global.css';
 interface Props { title?: string; description?: string }
 const SITE = 'Strategierat Karlsruhe';
-const { title, description = 'Der Strategierat Wirtschaft & Wissenschaft Karlsruhe: 27 Entscheidungsträgerinnen und Entscheidungsträger aus Wirtschaft, Wissenschaft und gesellschaftlichen Institutionen beraten sich mit der Stadtspitze.' } = Astro.props;
+const { title, description = 'Der Strategierat Wirtschaft & Wissenschaft Karlsruhe: 27 Entscheidungsträgerinnen und Entscheidungsträger aus Wirtschaft, Wissenschaft und gesellschaftlichen Institutionen beraten sich mit der Stadtverwaltung.' } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE}` : SITE;
 const path = Astro.url.pathname;
 const current = (href: string) => (href === path ? 'page' : undefined);
