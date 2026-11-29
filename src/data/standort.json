@@ -1,0 +1,422 @@
+{
+  "stand": "29.11.2026",
+  "quellen": {
+    "jb5": {
+      "name": "Statistisches Jahrbuch 2025, Kapitel 5",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/JB_2025_KAP_5.pdf"
+    },
+    "jb8": {
+      "name": "Statistisches Jahrbuch 2025, Kapitel 8",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/JB_2025_KAP_8.pdf"
+    },
+    "jb9": {
+      "name": "Statistisches Jahrbuch 2025, Kapitel 9",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/JB_2025_KAP_9.pdf"
+    },
+    "duf": {
+      "name": "Stadt Karlsruhe, Daten und Fakten 2025/2026",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/2025-26-daten-und-fakten.pdf"
+    },
+    "ihkKurz": {
+      "name": "IHK Karlsruhe, IHK-Bezirk Karlsruhe in Kürze",
+      "url": "https://www.ihk.de/blueprint/servlet/resource/blob/2448494/7984b3ae78c56f78da533ff192e01e13/ihk-bezirk-karlsruhe-in-kuerze-data.pdf"
+    },
+    "ihkUnt": {
+      "name": "IHK Karlsruhe, IHK-zugehörige Unternehmen im Stadtkreis",
+      "url": "https://www.ihk.de/karlsruhe/fachthemen/standort/zahlenundfakten/unternehmen/ihk-zugehoerige-unternehmen-stadtkreis-karlsruhe-2454190"
+    },
+    "ihkEh": {
+      "name": "IHK Karlsruhe, Einzelhandelszentralität 2026 (Michael Bauer Research)",
+      "url": "https://www.ihk.de/blueprint/servlet/resource/blob/7044944/4303cf23bdf4b75f7521e4035f444a3d/einzelhandelszentralitaet-ihk-bezirk-karlsruhe-2026-2--data.pdf"
+    },
+    "ihkZf": {
+      "name": "IHK Karlsruhe, Zahlen und Fakten",
+      "url": "https://www.ihk.de/karlsruhe/standortpolitik/zahlenundfakten"
+    },
+    "hwk": {
+      "name": "Handwerkskammer Karlsruhe, Zahlen auf einen Blick",
+      "url": "https://www.hwk-karlsruhe.de/artikel/alle-zahlen-auf-einen-blick-63,82,33.html"
+    },
+    "cyfo": {
+      "name": "CyberForum, Mitgliederversammlung 2026",
+      "url": "https://www.cyberforum.de/newsroom/digitale-transformation-ki-und-innovation-cyberforum-staerkt-den-zukunftsstandort-karlsruhe"
+    },
+    "kit": {
+      "name": "KIT, Daten und Fakten",
+      "url": "https://www.kit.edu/kit/daten.php"
+    },
+    "kitFlyer": {
+      "name": "KIT, Das KIT in Zahlen 2025",
+      "url": "https://www.kit.edu/downloads/flyer-daten-fakten-zahlen-de.pdf"
+    },
+    "hka": {
+      "name": "Hochschule Karlsruhe, About HKA",
+      "url": "https://www.h-ka.de/en/about-hka"
+    },
+    "dhbw": {
+      "name": "DHBW Karlsruhe, Informationen für Studieninteressierte",
+      "url": "https://www.karlsruhe.dhbw.de/informationen-fuer-studieninteressierte.html"
+    },
+    "isi": {
+      "name": "Fraunhofer ISI, Zahlen und Fakten",
+      "url": "https://isi.fraunhofer.de/en/profil/zahlen-fakten.html"
+    },
+    "fzi": {
+      "name": "FZI, Jahresbericht 2025",
+      "url": "https://www.lobbyregister.bundestag.de/media/c3/42/811025/FZI-Jahresbericht-2025.pdf"
+    },
+    "iosb": {
+      "name": "Fraunhofer IOSB, Jahresbericht 2025/2026",
+      "url": "https://services.iosb.fraunhofer.de/progress-report/2025-2026/epaper/ausgabe.pdf"
+    },
+    "prognos": {
+      "name": "Prognos, Zukunftsatlas 2025",
+      "url": "https://www.prognos.com/sites/default/files/2025-07/zukunftsatlas_2025_auf_einen_blick.pdf"
+    },
+    "iw": {
+      "name": "IW Köln, Städteranking 2026",
+      "url": "https://www.iwkoeln.de/studien/johannes-ewald-felix-heyer-vanessa-rebecca-huennemeyer-hanno-kempermann-staedteranking-2026-wo-lebt-es-sich-am-besten.html"
+    },
+    "bitkom": {
+      "name": "Bitkom, Smart City Index 2025",
+      "url": "https://www.bitkom.org/index%2Ephp/Smart-City-2025/Karlsruhe"
+    },
+    "suv": {
+      "name": "Startup-Verband, Next Generation: Startup-Neugründungen 1. Halbjahr 2026",
+      "url": "https://startupverband.de/media/file/rs-nextgenerationstartupneugruendungenh12026"
+    }
+  },
+  "kennzahlen": [
+    {
+      "wert": "308.632",
+      "label": "Einwohnerinnen und Einwohner",
+      "stand": "31.03.2026",
+      "quelle": "ihkKurz"
+    },
+    {
+      "wert": "189.689",
+      "label": "sozialversicherungspflichtig Beschäftigte am Arbeitsort",
+      "stand": "30.06.2024",
+      "quelle": "jb5",
+      "tabelle": "Tabelle 511"
+    },
+    {
+      "wert": "111.610",
+      "label": "Einpendlerinnen und Einpendler",
+      "stand": "30.06.2024",
+      "quelle": "jb5",
+      "tabelle": "Tabelle 504"
+    },
+    {
+      "wert": "26,8 Mrd. €",
+      "label": "Bruttoinlandsprodukt",
+      "stand": "2024",
+      "quelle": "ihkKurz"
+    },
+    {
+      "wert": "21.037",
+      "label": "IHK-zugehörige Unternehmen",
+      "stand": "01.01.2026",
+      "quelle": "ihkUnt"
+    },
+    {
+      "wert": "1.726",
+      "label": "Unternehmen des Handwerks",
+      "stand": "2023",
+      "quelle": "jb5",
+      "tabelle": "Tabelle 527"
+    },
+    {
+      "wert": "38.226",
+      "label": "Studierende an neun Hochschulen",
+      "stand": "WS 2024/25",
+      "quelle": "jb8",
+      "tabelle": "Tabelle 817"
+    },
+    {
+      "wert": "18.543",
+      "label": "Beschäftigte in der IT-Dienstleistung, 9,8 % aller Beschäftigten",
+      "stand": "30.06.2024",
+      "quelle": "jb5",
+      "tabelle": "Tabelle 508"
+    }
+  ],
+  "beschaeftigte": {
+    "stand": "30.06.2024",
+    "insgesamt": 189689,
+    "zeilen": [
+      {
+        "label": "Handel, Instandhaltung und Reparatur von Kfz",
+        "wert": 24443
+      },
+      {
+        "label": "Gesundheits- und Sozialwesen",
+        "wert": 23613
+      },
+      {
+        "label": "Information und Kommunikation",
+        "wert": 23084,
+        "darunter": {
+          "label": "darunter IT-Dienstleistungen",
+          "wert": 18543
+        }
+      },
+      {
+        "label": "Freiberufliche, wissenschaftliche und technische Dienstleistungen",
+        "wert": 22450
+      },
+      {
+        "label": "Verarbeitendes Gewerbe",
+        "wert": 17673
+      },
+      {
+        "label": "Öffentliche Verwaltung, Sozialversicherung",
+        "wert": 14216
+      },
+      {
+        "label": "Sonstige Unternehmensdienstleister",
+        "wert": 12004
+      },
+      {
+        "label": "Verkehr und Lagerei",
+        "wert": 11476
+      },
+      {
+        "label": "Finanz- und Versicherungsdienstleister",
+        "wert": 10467
+      },
+      {
+        "label": "Baugewerbe",
+        "wert": 7132
+      },
+      {
+        "label": "Übrige Wirtschaftsabschnitte",
+        "wert": 23131,
+        "rest": true
+      }
+    ]
+  },
+  "unternehmen": {
+    "stand": "01.01.2026",
+    "insgesamt": 21037,
+    "zeilen": [
+      {
+        "label": "Grundstücks- und Wohnungswesen, freiberufliche, wissenschaftliche, technische und sonstige wirtschaftliche Dienstleistungen",
+        "wert": 7215
+      },
+      {
+        "label": "Handel",
+        "wert": 3719
+      },
+      {
+        "label": "Sonstige Dienstleistungen",
+        "wert": 2764
+      },
+      {
+        "label": "Information und Kommunikation",
+        "wert": 2308
+      },
+      {
+        "label": "Produzierendes Gewerbe",
+        "wert": 1976,
+        "hinweis": "darunter Verarbeitendes Gewerbe 988, Baugewerbe 736"
+      },
+      {
+        "label": "Finanz- und Versicherungsdienstleistungen",
+        "wert": 1458
+      },
+      {
+        "label": "Gastgewerbe",
+        "wert": 1047
+      },
+      {
+        "label": "Verkehr und Lagerei",
+        "wert": 508
+      },
+      {
+        "label": "Land- und Forstwirtschaft, Fischerei",
+        "wert": 42
+      }
+    ]
+  },
+  "hochschulen": [
+    {
+      "name": "Karlsruher Institut für Technologie (KIT)",
+      "studierende": 22761,
+      "faecher": "Architektur, Bau-, Geo- und Umweltwissenschaften, Chemie und Biowissenschaften, Chemieingenieurwesen, Elektrotechnik, Informatik, Maschinenbau, Mathematik, Physik, Wirtschafts-, Geistes- und Sozialwissenschaften; 112 Studiengänge im Wintersemester 2025/26",
+      "quelle": "kitFlyer"
+    },
+    {
+      "name": "Hochschule Karlsruhe (HKA)",
+      "studierende": 7183,
+      "faecher": "Architektur und Bauwesen, Elektro- und Informationstechnik, Informatik und Wirtschaftsinformatik, Informationsmanagement und Medien, Maschinenbau und Mechatronik, Wirtschaft; sechs Fakultäten",
+      "quelle": "hka"
+    },
+    {
+      "name": "Pädagogische Hochschule Karlsruhe",
+      "studierende": 3419
+    },
+    {
+      "name": "Duale Hochschule Baden-Württemberg Karlsruhe",
+      "studierende": 3106,
+      "faecher": "Gesundheit, Technik und Wirtschaft; 19 duale Studiengänge",
+      "quelle": "dhbw"
+    },
+    {
+      "name": "Hochschule für Musik Karlsruhe",
+      "studierende": 572
+    },
+    {
+      "name": "Staatliche Hochschule für Gestaltung Karlsruhe",
+      "studierende": 368
+    },
+    {
+      "name": "Staatliche Akademie der Bildenden Künste Karlsruhe",
+      "studierende": 366
+    },
+    {
+      "name": "FOM Hochschule für Oekonomie & Management (privat)",
+      "studierende": 260
+    },
+    {
+      "name": "Karlshochschule International University (privat)",
+      "studierende": 191
+    }
+  ],
+  "forschung": [
+    {
+      "name": "Karlsruher Institut für Technologie (KIT), Campus Süd",
+      "zusatz": "mit den KIT-Zentren, unter anderem Energie, Mobilitätssysteme sowie Klima und Umwelt"
+    },
+    {
+      "name": "Fraunhofer-Institut für Optronik, Systemtechnik und Bildauswertung (IOSB)"
+    },
+    {
+      "name": "Fraunhofer-Institut für System- und Innovationsforschung (ISI)",
+      "zusatz": "rund 390 Mitarbeitende",
+      "quelle": "isi"
+    },
+    {
+      "name": "FZI Forschungszentrum Informatik",
+      "zusatz": "268 Mitarbeitende, Stand 2025",
+      "quelle": "fzi"
+    },
+    {
+      "name": "European Institute for Energy Research (EIFER)"
+    },
+    {
+      "name": "Bundesanstalt für Wasserbau"
+    },
+    {
+      "name": "Max Rubner-Institut"
+    },
+    {
+      "name": "LUBW Landesanstalt für Umwelt Baden-Württemberg"
+    },
+    {
+      "name": "Landwirtschaftliches Technologiezentrum Augustenberg (LTZ)"
+    },
+    {
+      "name": "TZW: DVGW-Technologiezentrum Wasser"
+    },
+    {
+      "name": "ZKM | Zentrum für Kunst und Medien, Badische Landesbibliothek, Badisches Landesmuseum, Staatliches Museum für Naturkunde"
+    }
+  ],
+  "transfer": [
+    {
+      "wert": "68",
+      "text": "Ausgründungen und Start-ups aus dem KIT, dazu 38 Patentanmeldungen und 79 Erfindungsmeldungen",
+      "stand": "2025, alle Standorte des KIT",
+      "quelle": "kit"
+    },
+    {
+      "wert": "134",
+      "text": "kleine und mittlere Unternehmen arbeiten mit dem FZI als Partner in Verbundprojekten",
+      "stand": "2025",
+      "quelle": "fzi"
+    },
+    {
+      "wert": "37 %",
+      "text": "des Betriebshaushalts von Fraunhofer IOSB stammen aus Erträgen der Wirtschaft, ein Rekordwert",
+      "stand": "2025, alle Standorte des Instituts",
+      "quelle": "iosb"
+    }
+  ],
+  "vergleich": [
+    {
+      "rang": "Rang 18",
+      "von": "von 400 Kreisen und kreisfreien Städten",
+      "was": "Zukunftsatlas, Gesamtrang",
+      "stand": "2025",
+      "quelle": "prognos"
+    },
+    {
+      "rang": "Rang 15",
+      "von": "von 71 Städten",
+      "was": "Städteranking, Niveauranking",
+      "stand": "2026",
+      "quelle": "iw"
+    },
+    {
+      "rang": "Rang 2",
+      "von": "hinter München",
+      "was": "Städteranking, Dichte der KI-Start-ups",
+      "stand": "2026",
+      "quelle": "iw"
+    },
+    {
+      "rang": "Rang 8",
+      "von": "der deutschen Städte, 16,5 Neugründungen je 100.000 Einwohner",
+      "was": "Start-up-Neugründungen",
+      "stand": "1. Halbjahr 2026",
+      "quelle": "suv"
+    },
+    {
+      "rang": "Rang 20",
+      "von": "im Gesamtranking",
+      "was": "Smart City Index",
+      "stand": "2025",
+      "quelle": "bitkom"
+    }
+  ],
+  "verbaende": [
+    {
+      "org": "IHK Karlsruhe",
+      "wert": "21.037",
+      "text": "IHK-zugehörige Unternehmen, davon 2.308 in Information und Kommunikation",
+      "stand": "01.01.2026",
+      "quelle": "ihkUnt"
+    },
+    {
+      "org": "Handwerkskammer Karlsruhe",
+      "wert": "15.899",
+      "text": "tätige Personen in 1.726 Unternehmen des Handwerks, 2,34 Mrd. € Umsatz",
+      "stand": "2023",
+      "quelle": "jb5",
+      "tabelle": "Tabelle 527"
+    },
+    {
+      "org": "CyberForum",
+      "wert": "60",
+      "text": "technologieorientierte Gründungen im CyberLab, dem Start-up-Accelerator des CyberForums",
+      "stand": "2025",
+      "quelle": "cyfo"
+    },
+    {
+      "org": "Badischer Sportbund Nord",
+      "wert": "104.611",
+      "text": "Mitglieder in Karlsruher Sportvereinen, aktive und passive",
+      "stand": "2025",
+      "quelle": "jb9",
+      "tabelle": "Tabelle 926"
+    },
+    {
+      "org": "Einzelhandel",
+      "wert": "108,7",
+      "text": "Einzelhandelszentralität (Bundesdurchschnitt 100), 2.421 Mio. € Einzelhandelsumsatz",
+      "stand": "2026",
+      "quelle": "ihkEh"
+    }
+  ]
+}

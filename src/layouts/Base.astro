@@ -2,12 +2,12 @@
 import '../styles/global.css';
 interface Props { title?: string; description?: string }
 const SITE = 'Strategierat Karlsruhe';
-const { title, description = 'Der Strategierat Wirtschaft & Wissenschaft Karlsruhe: 27 Entscheidungsträgerinnen und Entscheidungsträger aus Wirtschaft, Wissenschaft und gesellschaftlichen Institutionen beraten sich mit der Stadtspitze.' } = Astro.props;
+const { title, description = 'Der Strategierat Wirtschaft & Wissenschaft Karlsruhe: 27 Entscheidungsträgerinnen und Entscheidungsträger aus Wirtschaft, Wissenschaft und gesellschaftlichen Institutionen beraten sich mit der Stadtverwaltung.' } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE}` : SITE;
 const path = Astro.url.pathname;
 const current = (href: string) => (href === path ? 'page' : undefined);
 const canonical = new URL(path, Astro.site);
-const stand = '23.10.2026';
+const stand = '29.11.2026';
 ---
 <!doctype html>
 <html lang="de">
@@ -39,6 +39,7 @@ const stand = '23.10.2026';
       <li><a href="/leitbild/" aria-current={current("/leitbild/")}>Leitbild</a></li>
       <li><a href="/satzung/" aria-current={current("/satzung/")}>Satzung</a></li>
       <li><a href="/gremium/" aria-current={current("/gremium/")}>Gremium</a></li>
+      <li><a href="/standort/" aria-current={current("/standort/")}>Standort</a></li>
     </ul></nav>
   </div>
 </header>
@@ -54,7 +55,7 @@ const stand = '23.10.2026';
       <p class="cap">strategierat-karlsruhe.de · Stand: {stand}</p>
     </div>
     <ul>
-      <li><a href="/leitbild/">Leitbild</a></li><li><a href="/satzung/">Satzung</a></li><li><a href="/gremium/">Gremium</a></li>
+      <li><a href="/leitbild/">Leitbild</a></li><li><a href="/satzung/">Satzung</a></li><li><a href="/gremium/">Gremium</a></li><li><a href="/standort/">Standort</a></li>
       <li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li>
     </ul>
   </div>

@@ -26,15 +26,19 @@ These come from the published privacy policy and the council's language rules. B
 3. **Keep the CSP strict.** `script-src 'self'`. Put scripts in `public/js/` and load them with `<script is:inline src>`; never inline JavaScript.
 4. **Beschlossene Texte are fixed.** The Leitbild (`src/pages/leitbild.astro`) and the Satzung (`src/pages/satzung.astro`) reproduce the wording adopted on 28 September 2026. Change them only when the council has adopted a new version (§ 10 Abs. 4 Satzung), and swap the PDF in `public/downloads/` in the same PR.
 5. **Members data lives in `src/data/gremium.json` only.** Counts and the quota bar on the start page are computed from it. Update `stand` when the list changes.
-6. **Pre-launch password gate only via env vars.** `BASIC_AUTH_USER` and `BASIC_AUTH_PASSWORD` in Coolify switch HTTP basic auth on (`docker/40-basic-auth.sh`). Never commit credentials or an `.htpasswd`.
+6. **Standort figures live in `src/data/standort.json` only.** Every value carries its `stand` and a `quelle` key that points to an entry in `quellen` with name and URL. Values are for the Stadt Karlsruhe only, never Landkreis, IHK-Bezirk or Region; where a source covers all sites of an institution, the text says so. Update once a year after the Statistisches Jahrbuch appears and set `stand`.
+7. **Pre-launch password gate only via env vars.** `BASIC_AUTH_USER` and `BASIC_AUTH_PASSWORD` in Coolify switch HTTP basic auth on (`docker/40-basic-auth.sh`). Never commit credentials or an `.htpasswd`.
 
 ## Language rules (German copy)
 
-- Responsibility of the council is **„die Stadt“**, never „die Region“ or „TechnologieRegion“ (exception: where members come from, and the TechnologieRegion Karlsruhe e. V. in the Leitbild).
-- Advice is always **mutual**: „Rat und Stadt beraten sich gegenseitig“, „gegenseitige Beratung“. Never one-sided „der Rat berät die Stadt“ in new text.
+- Responsibility of the council is the city, never „die Region“ or „TechnologieRegion“ (exception: where members come from, and the TechnologieRegion Karlsruhe e. V. in the Leitbild).
+- Since November 2026 (request of Dezernat 4 via the Presse- und Informationsamt) the website copy says **„Stadtverwaltung“** wherever it means the city as counterpart of the council, e.g. „beraten sich mit der Stadtverwaltung“. „Stadtspitze“ stays where Oberbürgermeister and Wirtschaftsbürgermeisterin are meant. Leitbild, Satzung and the vision quote keep their adopted wording.
+- Advice is always **mutual**: „Rat und Stadtverwaltung beraten sich gegenseitig“, „gegenseitige Beratung“. Never one-sided „der Rat berät die Stadt“ in new text.
 - The group is always „27 Entscheidungsträgerinnen und Entscheidungsträger aus Wirtschaft, Wissenschaft und gesellschaftlichen Institutionen“.
 - The vision is quoted verbatim: „Karlsruhe gehört 2035 zu den führenden Wirtschafts- und Wissenschaftsstandorten Deutschlands und zeigt, wie Wirtschaft, Wissenschaft, Gesellschaft und Stadt gemeinsam Transformation gestalten.“
-- Role of the city leadership as guests: „Sie bringen Themen der Stadt ein und beraten in den Sitzungen mit.“
+- Role of the city leadership as guests: „Sie bringen Themen der Stadtverwaltung ein und beraten in den Sitzungen mit.“
+- Contact section names the Presse- und Informationsamt only with its function mailbox (marke@pia.karlsruhe.de). Never publish personal e-mail addresses of city staff.
+- Portraits only with a credit line under the image and in the Impressum. Show photos in a section only when every person in it has one; otherwise keep the initials.
 - Third member group is „Kammern, Verbände, Zivilgesellschaften“. Never write „Sonstige …“.
 - Guest lists start with Oberbürgermeister and Wirtschaftsbürgermeisterin, then alphabetical.
 - Do not state who is *not* allowed to do something (e.g. who does not chair). Refer to the Satzung instead.
