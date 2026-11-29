@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import d from '../data/standort.json';
+
+type QKey = keyof typeof d.quellen;
+const q = (k: string) => d.quellen[k as QKey];
+const de = (n: number) => n.toLocaleString('de-DE');
+const pct = (n: number, total: number) => ((n / total) * 100).toFixed(1).replace('.', ',');
+
+const b = d.beschaeftigte;
+const bMax = Math.max(...b.zeilen.filter((z) => !z.rest).map((z) => z.wert));
+const u = d.unternehmen;
+const uMax = Math.max(...u.zeilen.map((z) => z.wert));
+const hTotal = d.hochschulen.reduce((n, h) => n + h.studierende, 0);
+const ikt = b.zeilen.find((z) => z.label.startsWith('Information'))!.wert;
+const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
+---
+<Base title="Standort Karlsruhe" description="Wirtschaft, Wissenschaft und Forschung in der Stadt Karlsruhe in Zahlen: Beschäftigte, Unternehmen, Hochschulen, Forschung, Transfer und Rankings, jede Zahl mit Stand und Quelle.">
+  <section class="phead inv"><div class="wrap">
+    <p class="over">Standort Karlsruhe</p>
+    <h1>Wirtschaft und Wissenschaft in der Stadt Karlsruhe</h1>
+    <p class="lead">Breite und Tiefe des Standorts aus öffentlichen Quellen zusammengeführt. Jede Zahl gilt für die Stadt Karlsruhe, nennt ihren Stand und ist auf die Quelle verlinkt.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <div>
+      <p class="over">Einordnung</p>
+      <h2>Eine Stadt der Technologie und des Wissens</h2>
+      <div class="prose" style="margin-top:20px">
+        <p>Fast jede vierte sozialversicherungspflichtig beschäftigte Person in Karlsruhe arbeitet in Information und Kommunikation oder in freiberuflichen, wissenschaftlichen und technischen Dienstleistungen ({pct(ikt + fwt, b.insgesamt)}&nbsp;%). Allein die IT-Dienstleistung beschäftigt {de(18543)} Menschen.</p>
+        <p>Neun Hochschulen mit {de(hTotal)} Studierenden und zahlreiche Forschungseinrichtungen liegen innerhalb der Stadtgrenze. Aus ihnen entstehen neue Unternehmen: Das KIT meldet für 2025 an allen Standorten 68 Ausgründungen und Start-ups.</p>
+        <p>Diese Seite ersetzt keine Statistik. Sie führt zusammen, was sonst verstreut steht, und verweist für alles Weitere auf das Original.</p>
+      </div>
+    </div>
+    <div class="facts" aria-label="Karlsruhe in Kürze">
+      <div class="fact"><b>9</b><span>Hochschulen mit {de(hTotal)} Studierenden (WS 2024/25)</span></div>
+      <div class="fact"><b>{de(u.insgesamt)}</b><span>IHK-zugehörige Unternehmen (01.01.2026)</span></div>
+      <div class="fact"><b>9,8&nbsp;%</b><span>der Beschäftigten arbeiten in der IT-Dienstleistung (30.06.2024)</span></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="zahlen"><div class="wrap">
+    <div class="shead"><p class="over">Die Stadt in Zahlen</p><h2>Acht Kennzahlen mit Stand und Quelle</h2></div>
+    <dl class="kpis">
+      {d.kennzahlen.map((k) => (
+        <div class="kpi">
+          <dt>{k.label}</dt>
+          <dd class="v">{k.wert}</dd>
+          <dd class="src">Stand {k.stand} · <a href={q(k.quelle).url}>{q(k.quelle).name}{k.tabelle ? `, ${k.tabelle}` : ''}</a></dd>
+        </div>
+      ))}
+    </dl>
+  </div></section>
+
+  <section class="band" id="branchen"><div class="wrap">
+    <div class="shead"><p class="over">Wirtschaft nach Branchen</p><h2>Wo die Menschen in Karlsruhe arbeiten</h2><p class="lead">Sozialversicherungspflichtig Beschäftigte am Arbeitsort nach Wirtschaftsabschnitten, Stand {b.stand}.</p></div>
+    <div class="bars" role="list">
+      {b.zeilen.map((z) => (
+        <>
+          <div class={`bar-row${z.rest ? ' rest' : ''}`} role="listitem">
+            <span class="bl">{z.label}</span>
+            <span class="bt"><span class="bf" style={`width:${z.rest ? 0 : (z.wert / bMax) * 100}%`}></span></span>
+            <span class="bv">{de(z.wert)} <small>{pct(z.wert, b.insgesamt)}&nbsp;%</small></span>
+          </div>
+          {z.darunter && (
+            <div class="bar-row sub" role="listitem">
+              <span class="bl">{z.darunter.label}</span>
+              <span class="bt"><span class="bf" style={`width:${(z.darunter.wert / bMax) * 100}%`}></span></span>
+              <span class="bv">{de(z.darunter.wert)} <small>{pct(z.darunter.wert, b.insgesamt)}&nbsp;%</small></span>
+            </div>
+          )}
+        </>
+      ))}
+      <div class="bar-row total" role="listitem"><span class="bl">Insgesamt</span><span class="bt"></span><span class="bv">{de(b.insgesamt)} <small>100&nbsp;%</small></span></div>
+    </div>
+    <p class="cap src-line">Quelle: <a href={q('jb5').url}>{q('jb5').name}, Tabellen 508 und 511</a>. Die Gesamtzahl enthält Fälle ohne Angabe zum Wirtschaftsabschnitt.</p>
+
+    <div class="shead" style="margin-top:56px"><h3 class="gh">Unternehmen nach Hauptbranchen</h3><p>IHK-zugehörige Unternehmen in der Stadt Karlsruhe, Stand {u.stand}. Insgesamt {de(u.insgesamt)} Unternehmen, ohne Genossenschaften.</p></div>
+    <div class="bars" role="list">
+      {u.zeilen.map((z) => (
+        <div class="bar-row" role="listitem">
+          <span class="bl">{z.label}{z.hinweis && <small class="hint">{z.hinweis}</small>}</span>
+          <span class="bt"><span class="bf alt" style={`width:${(z.wert / uMax) * 100}%`}></span></span>
+          <span class="bv">{de(z.wert)}</span>
+        </div>
+      ))}
+    </div>
+    <p class="cap src-line">Quelle: <a href={q('ihkUnt').url}>{q('ihkUnt').name}</a>.</p>
+
+    <div class="note-key">
+      <p><strong>Handwerk:</strong> {de(1726)} Unternehmen des Handwerks mit {de(15899)} tätigen Personen und 2,34&nbsp;Mrd.&nbsp;€ Umsatz (2023). Die größte Gruppe ist das Ausbaugewerbe mit 654 Unternehmen. Quelle: <a href={q('jb5').url}>{q('jb5').name}, Tabelle 527</a>.</p>
+    </div>
+  </div></section>
+
+  <section class="band" id="hochschulen"><div class="wrap">
+    <div class="shead"><p class="over">Hochschulen und Studium</p><h2>Neun Hochschulen, {de(hTotal)} Studierende</h2><p class="lead">Von Ingenieurwissenschaften und Informatik über Wirtschaft bis zu Musik, Gestaltung und Bildender Kunst.</p></div>
+    <div class="tw"><table class="stack-m">
+      <thead><tr><th scope="col">Hochschule</th><th scope="col" class="num">Studierende WS 2024/25</th><th scope="col">Fachrichtungen</th></tr></thead>
+      <tbody>
+        {d.hochschulen.map((h) => (
+          <tr><td class="nm wrap-nm">{h.name}</td><td class="num" data-l="Studierende WS 2024/25">{de(h.studierende)}</td><td class="opt">{h.faecher ? <>{h.faecher} (<a href={q(h.quelle!).url}>Quelle</a>)</> : <span class="muted" aria-label="keine Angabe">–</span>}</td></tr>
+        ))}
+        <tr class="sum"><td class="nm">Insgesamt</td><td class="num">{de(hTotal)}</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap src-line">Studierende: <a href={q('jb8').url}>{q('jb8').name}, Tabelle 817</a>. Fachrichtungen nach den Angaben der Hochschulen.</p>
+  </div></section>
+
+  <section class="band" id="forschung"><div class="wrap">
+    <div class="shead"><p class="over">Forschung in der Stadt</p><h2>Forschungseinrichtungen innerhalb der Stadtgrenze</h2><p class="lead">Personalzahlen veröffentlichen nur einzelne Einrichtungen. Wo sie fehlen, steht die Einrichtung ohne Zahl.</p></div>
+    <ul class="inst">
+      {d.forschung.map((f) => (
+        <li><span class="in">{f.name}</span>{f.zusatz && <span class="iz">{f.zusatz}{f.quelle && <> · <a href={q(f.quelle).url}>Quelle</a></>}</span>}</li>
+      ))}
+    </ul>
+    <p class="cap src-line">Auswahl nach <a href={q('duf').url}>{q('duf').name}</a>. Einrichtungen mit Sitz außerhalb der Stadtgrenze, etwa in Eggenstein-Leopoldshafen oder Pfinztal, sind hier nicht aufgeführt.</p>
+  </div></section>
+
+  <section class="band" id="transfer"><div class="wrap">
+    <div class="shead"><p class="over">Von der Forschung in die Wirtschaft</p><h2>Ausgründungen, Partnerschaften, Erträge</h2><p class="lead">Transferzahlen veröffentlichen bisher nur einzelne Einrichtungen. Wo eine Zahl alle Standorte einer Einrichtung umfasst, steht das dabei. Gründungen aus dem CyberLab stehen bei den Verbänden im Rat.</p></div>
+    <div class="tcards three">
+      {d.transfer.map((t) => (
+        <article class="tcard"><b>{t.wert}</b><p>{t.text}</p><p class="cap">Stand {t.stand} · <a href={q(t.quelle).url}>{q(t.quelle).name}</a></p></article>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="band" id="verbaende"><div class="wrap">
+    <div class="shead"><p class="over">Kammern und Verbände im Rat</p><h2>Was die Organisationen im Rat für die Stadt zeigen</h2><p class="lead">Kennzahlen der Kammern und Verbände, die im Strategierat vertreten sind, soweit sie für die Stadt Karlsruhe vorliegen.</p></div>
+    <div class="tcards three">
+      {d.verbaende.map((v) => (
+        <article class="tcard"><p class="over">{v.org}</p><b>{v.wert}</b><p>{v.text}</p><p class="cap">Stand {v.stand} · <a href={q(v.quelle).url}>{q(v.quelle).name}{v.tabelle ? `, ${v.tabelle}` : ''}</a></p></article>
+      ))}
+    </div>
+    <p class="cap src-line">Das CyberLab hat seinen Sitz in Karlsruhe; die begleiteten Gründungen können auch aus dem Umland kommen.</p>
+  </div></section>
+
+  <section class="band" id="vergleich"><div class="wrap">
+    <div class="shead"><p class="over">Karlsruhe im Vergleich</p><h2>Wie Studien die Stadt einordnen</h2><p class="lead">Rankings, die die Stadt Karlsruhe bewerten, mit Jahr und Quelle. Sie messen Unterschiedliches und lassen sich nicht gegeneinander verrechnen.</p></div>
+    <div class="tw"><table class="stack-m">
+      <thead><tr><th scope="col">Studie</th><th scope="col">Platzierung</th><th scope="col">Stand</th></tr></thead>
+      <tbody>
+        {d.vergleich.map((v) => (
+          <tr><td><a href={q(v.quelle).url}>{q(v.quelle).name.split(',')[0]}</a>: {v.was}</td><td><strong>{v.rang}</strong> {v.von}</td><td class="nm">{v.stand}</td></tr>
+        ))}
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="band" id="abweichungen"><div class="wrap">
+    <div class="shead"><p class="over">Warum Zahlen abweichen</p><h2>Was hinter unterschiedlichen Angaben steckt</h2></div>
+    <dl class="faq">
+      <div><dt>Hochschulen</dt><dd>Je nach Quelle werden mehr als neun Hochschulen genannt. Das Faltblatt „Daten und Fakten“ führt zusätzlich die Staatlichen Seminare für Didaktik und Lehrerbildung und die Studierenden der FernUniversität in Hagen. Diese Seite zählt die neun Hochschulen, für die das Statistische Jahrbuch Studierende ausweist.</dd></div>
+      <div><dt>Unternehmen und Betriebe</dt><dd>Die IHK zählt ihre zugehörigen Unternehmen, die Handwerksstatistik die Unternehmen des Handwerks. Beide Zählungen können sich überschneiden und werden deshalb nicht addiert.</dd></div>
+      <div><dt>Beschäftigte</dt><dd>Für den 30.06.2025 nennt die IHK bereits {de(204617)} Beschäftigte. Diese Seite nutzt durchgängig die Werte des Statistischen Jahrbuchs zum 30.06.2024, damit Gesamtzahl und Branchen zusammenpassen.</dd></div>
+      <div><dt>Bruttoinlandsprodukt</dt><dd>Das Bruttoinlandsprodukt der Kreise wird regelmäßig neu berechnet. Genannt ist der Wert mit Berechnungsstand August 2025.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">Weiterlesen</p><h2>Die Quellen im Original</h2></div>
+    <ul class="srclist">
+      {Object.values(d.quellen).map((s) => <li><a href={s.url}>{s.name}</a></li>)}
+    </ul>
+    <p class="cap" style="margin-top:24px">Zusammengestellt vom Strategierat Wirtschaft &amp; Wissenschaft Karlsruhe. Stand der Zusammenstellung: {d.stand}. Hinweise auf neuere Zahlen nehmen wir gerne auf: <a href="mailto:kontakt@strategierat-karlsruhe.de">kontakt@strategierat-karlsruhe.de</a>.</p>
+  </div></section>
+</Base>
