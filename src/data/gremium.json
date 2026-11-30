@@ -264,5 +264,57 @@
       "bildnachweis": "Monika Müller-Gmelin, Stadt Karlsruhe"
     }
   ],
-  "stand": "28.09.2026"
+  "stand": "28.09.2026",
+  "en": {
+    "_hinweis": "Englische Bezeichnungen für die englische Fassung der Website. Namen von Unternehmen und Einrichtungen bleiben im Original, außer der Stadt Karlsruhe. Neue Funktionen hier ergänzen; fehlt ein Eintrag, erscheint der deutsche Text.",
+    "gruppe": {
+      "Wirtschaft": "Business",
+      "Wissenschaft": "Science",
+      "Kammern, Verbände, Zivilgesellschaften": "Chambers, associations, civil society"
+    },
+    "unter": {
+      "Privatwirtschaft": "Private sector",
+      "Städtische Gesellschaften": "Municipal companies"
+    },
+    "spalte": {
+      "Unternehmen": "Company",
+      "Gesellschaft": "Company",
+      "Einrichtung": "Institution",
+      "Organisation": "Organisation"
+    },
+    "rolle": {
+      "Vorsitzender": "Chair",
+      "Stellvertretender Vorsitzender": "Deputy Chair",
+      "Mitglied des Präsidiums": "Member of the Executive Committee"
+    },
+    "funktion": {
+      "Leiter Kommunikation & Marke": "Head of Communications & Brand",
+      "Vorstandsmitglied": "Member of the Management Board",
+      "Geschäftsführerin": "Managing Director",
+      "Geschäftsführer": "Managing Director",
+      "Vorstandsvorsitzender": "Chair of the Board",
+      "CEO": "CEO",
+      "Repräsentant Süddeutschland": "Representative for Southern Germany",
+      "Leiterin Unternehmenskommunikation": "Head of Corporate Communications",
+      "Sonderbeauftragter MINT-Fachkräfte": "Special Representative for STEM Skilled Workers",
+      "Rektorin": "Rector",
+      "Vizepräsident": "Vice President",
+      "Stellvertretender Bereichsleiter": "Deputy Head of Division",
+      "Vorstand": "Member of the Board",
+      "Vorsitzender": "Chair",
+      "Präsident": "President",
+      "Geschäftsführer / Präsident": "Managing Director / President",
+      "Oberbürgermeister": "Lord Mayor",
+      "Wirtschaftsbürgermeisterin": "Mayor for Economic Affairs",
+      "Abteilungsleitung Visuelle Kommunikation": "Head of Visual Communication",
+      "Referentin Dezernat 1": "Policy Advisor, Department 1",
+      "Leiter Presse- und Informationsamt": "Head of the Press and Information Office",
+      "Amtsleiter Wirtschaftsförderung": "Head of the Economic Development Office",
+      "Leiterin Kulturamt": "Head of the Cultural Office"
+    },
+    "organisation": {
+      "Stadt Karlsruhe": "City of Karlsruhe",
+      "MWK Baden-Württemberg": "Ministry of Science, Research and Arts Baden-Württemberg (MWK)"
+    }
+  }
 }

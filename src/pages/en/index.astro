@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import Zusammensetzung from '../../components/Zusammensetzung.astro';
+import gremium from '../../data/gremium.json';
+import { tr } from '../../i18n';
+const en = gremium.en;
+---
+<Base>
+  <section class="hero inv">
+    <div class="wrap">
+      <div>
+        <p class="over">Strategierat Wirtschaft &amp; Wissenschaft Karlsruhe</p>
+        <h1>Business, science and the city administration shaping Karlsruhe’s future together</h1>
+        <p class="lead">27 decision-makers from business, science and civic institutions and the city administration advise each other on matters of business and science.</p>
+        <div class="cta"><a class="btn p" href="/en/principles/">Read our principles</a><a class="btn s" href="/en/members/">Meet the members</a></div>
+      </div>
+      <div class="plakette" aria-hidden="true"><svg class="amp" viewBox="0 0 100 100" aria-hidden="true"><path transform="translate(50,50) scale(0.587889) translate(-141.75,-141.75)" d="M93.57,164.82c0,6.58,2.04,12.27,6.11,17.07,4.07,4.8,9.5,8.43,16.29,10.88,6.79,2.45,14.15,3.68,22.08,3.68,10.44,0,19.24-1.96,26.39-5.87,7.15-3.92,12.48-9.21,15.97-15.9,3.5-6.68,5.25-14.1,5.25-22.24,0-2.56-.06-7.92-.18-10.68h15.45c3.55,0,5.32-1.71,5.32-5.26s-1.77-5.26-5.32-5.26h-48.4c-3.55,0-5.32,1.71-5.32,5.26s1.77,5.26,5.32,5.26h17.23c.16,3.02.23,9.11.23,12.88,0,9.61-2.58,17.59-7.75,23.96-5.17,6.37-12.76,9.55-22.79,9.55-6.47,0-11.9-2.04-16.29-6.11-4.39-4.07-6.58-10.02-6.58-17.85,0-6.06,1.91-11.09,5.72-15.11s8.85-6.5,15.11-7.44v-13c-4.59-.1-7.91-1.67-9.94-4.7s-3.05-6.73-3.05-11.12,1.04-8.09,3.13-10.81c2.09-2.71,5.12-4.07,9.08-4.07,3.34,0,6.03.91,8.07,2.74s3.05,4.25,3.05,7.28c0,2.71-.84,5.59-2.51,8.61,2.61,2.51,5.64,3.76,9.08,3.76,3.76,0,6.86-1.38,9.32-4.15,2.45-2.77,3.68-5.93,3.68-9.48,0-4.49-1.7-8.12-5.09-10.88s-7.52-4.78-12.37-6.03-9.53-1.88-14.02-1.88c-6.16,0-11.88.99-17.15,2.98s-9.5,4.96-12.69,8.93c-3.18,3.97-4.78,8.82-4.78,14.57,0,5.01,1.17,9.24,3.52,12.69,2.35,3.45,5.61,6.11,9.79,7.99-13.99,4.8-20.99,14.72-20.99,29.76Z" fill="currentColor"/></svg></div>
+    </div>
+  </section>
+
+  <section class="band"><div class="wrap split">
+    <div>
+      <p class="over">Who we are</p>
+      <h2>An independent advisory body for Karlsruhe as a location</h2>
+      <div class="prose" style="margin-top:20px">
+        <p>The Strategierat Wirtschaft &amp; Wissenschaft (Strategy Council for Business and Science) is an independent, non-partisan and long-term body that provides ideas and advice for the strategic development of Karlsruhe as a connected location for business and science. Its focus is a positive future for Karlsruhe.</p>
+        <p>We see ourselves as a sounding board of business and science for the city leadership, the administration and policy-makers, and in turn we take up the topics and questions of the city administration. We bring strategic perspectives together, put topics on the agenda and strengthen Karlsruhe’s position in national and international competition between locations.</p>
+      </div>
+    </div>
+    <div class="facts" aria-label="The council in figures">
+      <div class="fact"><b>27</b><span>voting members from business, science and chambers, associations and civil society</span></div>
+      <div class="fact"><b>9</b><span>guests from the city administration and municipal organisations</span></div>
+      <div class="fact"><b>5</b><span>members of the Executive Committee, elected for three years</span></div>
+    </div>
+  </div></section>
+
+  <section class="band vision"><div class="wrap">
+    <p class="over">Our vision 2035</p>
+    <blockquote>By 2035, Karlsruhe is one of Germany’s leading locations for business and science and shows how business, science, society and the city shape transformation together.</blockquote>
+    <p class="cap" style="margin-top:16px">Translation. The adopted German wording is binding.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">Cooperation</p><h2>How the council and the city administration work together</h2><p class="lead">Mutual advice on economic matters, as equals and with one voice.</p></div>
+    <div class="cards">
+      <article class="card"><p class="over">For the city administration</p><h3>Insight from practice</h3><p>On upcoming decisions and projects, or to form its own view, the city administration can seek the assessment of those who hold responsibility in business and science.</p></article>
+      <article class="card"><p class="over">For the council</p><h3>Informed early</h3><p>The council learns early about the city administration’s plans and contributes its view before decisions are taken.</p></article>
+      <article class="card"><p class="over">For both</p><h3>Early warning instead of hindsight</h3><p>Ongoing monitoring of the municipal council information system shows current topics and upcoming decisions at an early stage.</p></article>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">How we work</p><h2>How a topic becomes feedback that makes a difference</h2><p class="lead">The city administration, the members and the Executive Committee all bring in topics on an equal footing. The deadlines are set out in the statutes.</p></div>
+    <ol class="steps">
+      <li><span class="dot">1</span><span class="when">6 weeks before</span><h3>Submit a topic</h3><p>Whoever brings in a topic describes it in a standard form.</p><span class="ref">§&nbsp;7 (2) and (3), §&nbsp;11 (1)</span></li>
+      <li><span class="dot">2</span><span class="when">5 weeks before</span><h3>Selection and sponsor</h3><p>The Executive Committee selects no more than two items and appoints a sponsor from among the members for each.</p><span class="ref">§&nbsp;7 (4) and (5)</span></li>
+      <li><span class="dot">3</span><span class="when">1 week before</span><h3>Reading pack</h3><p>The Executive Committee compiles the documents, no more than ten pages per item, and sends them to all members.</p><span class="ref">§&nbsp;7 (6)</span></li>
+      <li><span class="dot">4</span><span class="when">2 weeks after</span><h3>Feedback</h3><p>After the discussion, the council passes on its range of opinion in writing, including dissenting views.</p><span class="ref">§&nbsp;7 (7)</span></li>
+      <li><span class="dot">5</span><span class="when">8 weeks after</span><h3>Response and register</h3><p>The city administration reports what it has taken up. A register records it and is the first item at every meeting.</p><span class="ref">§&nbsp;8 (1) and (2)</span></li>
+    </ol>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">Composition</p><h2>27 members, distributed according to the 60/20/20 quota</h2><p class="lead">The statutes provide for 60 per cent business with a minimum share of 55 per cent, plus up to 20 per cent science and up to 20 per cent chambers, associations and civil society.</p></div>
+    <Zusammensetzung lang="en" />
+    <p class="cap" style="margin-top:12px">Business includes the heads of municipally owned companies (§&nbsp;4 (2)). As of 28 September 2026.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">Executive Committee</p><h2>The Executive Committee leads the council</h2><p class="lead">It is responsible for selecting topics, preparing meetings and demonstrating impact, and represents the council externally. It is elected by the members for three years.</p></div>
+    <div class="people">{gremium.praesidium.map((p) => <PersonCard lang="en" name={p.name} role={tr('en', en.rolle, p.rolle)} lines={[tr('en', en.organisation, p.organisation), tr('en', en.funktion, p.funktion)]} />)}</div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">City leadership</p><h2>The Lord Mayor and the Mayor for Economic Affairs are permanent guests</h2><p class="lead">They bring in topics from the city administration and take part in the discussions at the meetings.</p></div>
+    <div class="people two">
+      {gremium.stadtspitze.map((p) => <PersonCard lang="en" name={p.name} role={tr('en', en.organisation, p.institution)} lines={[tr('en', en.funktion, p.funktion)]} foto={p.foto} bildnachweis={p.bildnachweis} />)}
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">Read more</p><h2>Our foundations</h2></div>
+    <div class="tiles">
+      <a class="tile" href="/en/principles/"><p class="over">Principles</p><h3>Preamble, vision, mission and nine principles</h3><span class="go">To the principles</span></a>
+      <a class="tile" href="/en/statutes/"><p class="over">Statutes</p><h3>Twelve sections, adopted on 28 September 2026</h3><span class="go">To the statutes</span></a>
+      <a class="tile" href="/en/members/"><p class="over">Members</p><h3>27 members and 9 guests at a glance</h3><span class="go">To the members</span></a>
+    </div>
+  </div></section>
+</Base>

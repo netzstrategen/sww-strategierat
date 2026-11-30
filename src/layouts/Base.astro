@@ -1,22 +1,33 @@
 ---
 import '../styles/global.css';
+import { UI, langOf, counterpart, href, ROUTES, date } from '../i18n';
 interface Props { title?: string; description?: string }
-const SITE = 'Strategierat Karlsruhe';
-const { title, description = 'Der Strategierat Wirtschaft & Wissenschaft Karlsruhe: 27 Entscheidungsträgerinnen und Entscheidungsträger aus Wirtschaft, Wissenschaft und gesellschaftlichen Institutionen beraten sich mit der Stadtverwaltung.' } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE}` : SITE;
 const path = Astro.url.pathname;
-const current = (href: string) => (href === path ? 'page' : undefined);
+const lang = langOf(path);
+const t = UI[lang];
+const { title, description = t.description } = Astro.props;
+const fullTitle = title ? `${title} · ${t.site}` : t.site;
+const current = (p: string) => (p === path ? 'page' : undefined);
 const canonical = new URL(path, Astro.site);
-const stand = '29.11.2026';
+const other = counterpart(path);
+// hreflang nur für Seiten mit echtem Gegenstück (nicht für die 404-Seite).
+const pair = ROUTES.find(([de, en]) => de === path || en === path);
+const stand = '30.11.2026';
+const homeHref = lang === 'de' ? '/' : '/en/';
 ---
 <!doctype html>
-<html lang="de">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {pair && <>
+      <link rel="alternate" hreflang="de" href={new URL(pair[0], Astro.site)} />
+      <link rel="alternate" hreflang="en" href={new URL(pair[1], Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL(pair[0], Astro.site)} />
+    </>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/Caladea-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Carlito-Regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -24,23 +35,23 @@ const stand = '29.11.2026';
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale" content={t.locale} />
   </head>
   <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Strategierat Wirtschaft &amp; Wissenschaft Karlsruhe, zur Startseite">
+    <a class="brand" href={homeHref} aria-label={t.brandLabel}>
       <!-- Unter 760 px die Kompaktversion: die Vollversion wäre dort nur 154 px breit, Mindestbreite 200 px (Styleguide v1.0) -->
       <picture class="logo-l"><source media="(max-width:760px)" srcset="/logo-kompakt-hell.svg" width="199" height="40"><img width="215" height="56" src="/logo-hell.svg" alt="Strategierat Wirtschaft &amp; Wissenschaft"></picture>
       <picture class="logo-d"><source media="(max-width:760px)" srcset="/logo-kompakt-dunkel.svg" width="199" height="40"><img width="215" height="56" src="/logo-dunkel.svg" alt="Strategierat Wirtschaft &amp; Wissenschaft"></picture>
     </a>
-    <nav class="main" aria-label="Hauptnavigation"><ul>
-      <li><a href="/" aria-current={current("/")}>Der Rat</a></li>
-      <li><a href="/leitbild/" aria-current={current("/leitbild/")}>Leitbild</a></li>
-      <li><a href="/satzung/" aria-current={current("/satzung/")}>Satzung</a></li>
-      <li><a href="/gremium/" aria-current={current("/gremium/")}>Gremium</a></li>
-      <li><a href="/standort/" aria-current={current("/standort/")}>Standort</a></li>
+    <nav class="main" aria-label={t.nav}><ul>
+      {t.items.map(([p, label]) => { const h = href(lang, p); return <li><a href={h} aria-current={current(h)}>{label}</a></li>; })}
     </ul></nav>
+    <nav class="lang" aria-label={t.langNav}>
+      <span class="lc" aria-current="true">{lang.toUpperCase()}</span>
+      <a class="lc" href={other} hreflang={t.other.lang} lang={t.other.lang} aria-label={t.other.label}>{t.other.code}</a>
+    </nav>
   </div>
 </header>
 
@@ -52,11 +63,11 @@ const stand = '29.11.2026';
   <div class="wrap">
     <div>
       <img width="199" height="40" src="/logo-kompakt-dunkel.svg" alt="Strategierat Wirtschaft &amp; Wissenschaft">
-      <p class="cap">strategierat-karlsruhe.de · Stand: {stand}</p>
+      <p class="cap">strategierat-karlsruhe.de · {t.stand}: {date(lang, stand)}</p>
     </div>
     <ul>
-      <li><a href="/leitbild/">Leitbild</a></li><li><a href="/satzung/">Satzung</a></li><li><a href="/gremium/">Gremium</a></li><li><a href="/standort/">Standort</a></li>
-      <li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li>
+      {t.footer.map(([p, label]) => <li><a href={href(lang, p)}>{label}</a></li>)}
+      <li><a href={other} hreflang={t.other.lang} lang={t.other.lang}>{t.other.label}</a></li>
     </ul>
   </div>
 </footer>

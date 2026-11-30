@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import gremium from '../../data/gremium.json';
+import { tr, date } from '../../i18n';
+const en = gremium.en;
+const praes = new Set(gremium.praesidium.map((p) => p.name));
+---
+<Base title="Members" description="Members, Executive Committee and guests of the Strategierat Wirtschaft & Wissenschaft Karlsruhe, and contact for press and general enquiries.">
+  <section class="phead inv"><div class="wrap"><p class="over">Members</p><h1>How the council is made up</h1><p class="lead">27 decision-makers from business, science and civic institutions. As of {date('en', gremium.stand)}.</p></div></section>
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">Voting members · 27</p><h2>Members by group</h2><p class="lead">Within each group in alphabetical order of surname. Business has 17 members, including the heads of municipally owned companies (§&nbsp;4 (2) of the statutes).</p></div>
+    {gremium.gruppen.map((g) => (
+      <>
+        <h3 class="gh">{tr('en', en.gruppe, g.gruppe)}{g.unter && <span> · {tr('en', en.unter, g.unter)}</span>} <span class="count">{g.mitglieder.length}</span></h3>
+        <div class="tw"><table><thead><tr><th scope="col">Name</th><th scope="col">{tr('en', en.spalte, g.spalte)}</th><th scope="col">Position</th></tr></thead><tbody>
+          {g.mitglieder.map((m) => <tr><td class="nm">{m.name}{praes.has(m.name) && <span class="chip">Executive Committee</span>}</td><td>{tr('en', en.organisation, m.organisation)}</td><td>{tr('en', en.funktion, m.funktion)}</td></tr>)}
+        </tbody></table></div>
+      </>
+    ))}
+    <div class="shead" style="margin-top:24px"><p class="over">Guests · 9</p><h2>Guests of the council</h2><p class="lead">Guests have all rights except the right to vote (§&nbsp;4 (6) of the statutes). The Lord Mayor and the Mayor for Economic Affairs are listed first, followed by the others in alphabetical order.</p></div>
+    <div class="tw"><table><thead><tr><th scope="col">Name</th><th scope="col">Institution</th><th scope="col">Position</th></tr></thead><tbody>{gremium.gaeste.map((m) => <tr><td class="nm">{m.name}</td><td>{tr('en', en.organisation, m.institution)}</td><td>{tr('en', en.funktion, m.funktion)}</td></tr>)}</tbody></table></div>
+    <p class="cap" style="margin-top:12px">Company and institution names are given in their original form. Positions are translated.</p>
+  </div></section>
+  <section class="band" id="contact"><div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="over">Press and contact</p>
+        <h2>Enquiries to the council</h2>
+        <p class="lead">Press and general enquiries are answered by the Executive Committee, which represents the council externally (§&nbsp;9 (4) of the statutes). Feel free to send us an e&#8209;mail. Within the city administration, the Press and Information Office of the City of Karlsruhe is the council’s point of contact.</p>
+      </div>
+      <div>
+        <div class="mailbox">
+          <p class="cap">Executive Committee of the council</p>
+          <p class="mail"><a id="mail-link" href="mailto:kontakt@strategierat-karlsruhe.de">kontakt@strategierat-karlsruhe.de</a></p>
+          <button type="button" class="copy" id="mail-copy" data-label="Copy address" data-copied="Copied" data-selected="Selected, please copy">Copy address</button>
+        </div>
+        <div class="mailbox">
+          <p class="cap">Press and Information Office of the City of Karlsruhe (Presse- und Informationsamt)</p>
+          <p class="who">Meltem Walter, Visual Communication Department</p>
+          <p class="mail small"><a href="mailto:marke@pia.karlsruhe.de">marke@pia.karlsruhe.de</a></p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+<script is:inline src="/js/copy-mail.js" defer></script>
+</Base>
