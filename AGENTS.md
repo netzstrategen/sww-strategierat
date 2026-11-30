@@ -5,7 +5,7 @@ should read this first.
 
 ## What this project is
 
-The public website of the **Strategierat Wirtschaft & Wissenschaft Karlsruhe** (strategierat-karlsruhe.de), an independent advisory council of 27 decision-makers from business, science and civic institutions that advises with the city leadership of Karlsruhe. The site presents the council, its Leitbild, its Satzung and its members and guests. Production tier. Content is German only. The responsible person for content is André Hellmann (stellvertretender Vorsitzender des Präsidiums).
+The public website of the **Strategierat Wirtschaft & Wissenschaft Karlsruhe** (strategierat-karlsruhe.de), an independent advisory council of 27 decision-makers from business, science and civic institutions that advises with the city leadership of Karlsruhe. The site presents the council, its Leitbild, its Satzung and its members and guests. Production tier. Content is German, with a full English version under `/en/` (since 30 November 2026). The responsible person for content is André Hellmann (stellvertretender Vorsitzender des Präsidiums).
 
 Readers include the city administration, much of it lawyers. Every word and number is read closely. Nothing on the site may be estimated, invented or unsourced.
 
@@ -27,7 +27,15 @@ These come from the published privacy policy and the council's language rules. B
 4. **Beschlossene Texte are fixed.** The Leitbild (`src/pages/leitbild.astro`) and the Satzung (`src/pages/satzung.astro`) reproduce the wording adopted on 28 September 2026. Change them only when the council has adopted a new version (§ 10 Abs. 4 Satzung), and swap the PDF in `public/downloads/` in the same PR.
 5. **Members data lives in `src/data/gremium.json` only.** Counts and the quota bar on the start page are computed from it. Update `stand` when the list changes.
 6. **Standort figures live in `src/data/standort.json` only.** Every value carries its `stand` and a `quelle` key that points to an entry in `quellen` with name and URL. Values are for the Stadt Karlsruhe only, never Landkreis, IHK-Bezirk or Region; where a source covers all sites of an institution, the text says so. Update once a year after the Statistisches Jahrbuch appears and set `stand`.
-7. **Pre-launch password gate only via env vars.** `BASIC_AUTH_USER` and `BASIC_AUTH_PASSWORD` in Coolify switch HTTP basic auth on (`docker/40-basic-auth.sh`). Never commit credentials or an `.htpasswd`.
+7. **Every page exists in German and English.** German is the primary language; the English page lives under `/en/` with an English slug. The pairs are listed in `ROUTES` in `src/i18n.ts`, which drives the language switch in the header and the hreflang links. A copy change on a German page needs the same change on its English page in the same PR. Leitbild, Satzung, Impressum and Datenschutz in English carry a notice that only the German version is binding. English labels for `gremium.json` live in its `en` block, English fields in `standort.json` end in `_en`.
+8. **Pre-launch password gate only via env vars.** `BASIC_AUTH_USER` and `BASIC_AUTH_PASSWORD` in Coolify switch HTTP basic auth on (`docker/40-basic-auth.sh`). Never commit credentials or an `.htpasswd`.
+
+## Language rules (English copy)
+
+- British English. Dates as „28 September 2026“, numbers as „1,234“ and „9.8%“, money as „€2.34 bn“.
+- Fixed terms: Strategierat Wirtschaft & Wissenschaft stays as the name (gloss once: Strategy Council for Business and Science); Präsidium = Executive Committee; Vorsitzender = Chair; Stadtverwaltung = city administration; Stadtspitze = city leadership; Oberbürgermeister = Lord Mayor; Wirtschaftsbürgermeisterin = Mayor for Economic Affairs; Leitbild = principles; Satzung = statutes; Pate = sponsor; Kammern, Verbände, Zivilgesellschaften = chambers, associations and civil society.
+- Company and institution names stay in the original; only „Stadt Karlsruhe“ becomes „City of Karlsruhe“.
+- The same content rules apply as for German: mutual advice, no em dashes, no invented figures.
 
 ## Language rules (German copy)
 

@@ -8,6 +8,10 @@ Website des **Strategierats Wirtschaft & Wissenschaft Karlsruhe**. Die Seite ste
 - **Hosting:** Coolify auf dem netzstrategen-Server (Deutschland)
 - **Tier:** Production
 
+## Sprachen
+
+Die Seite ist zweisprachig. Deutsch ist die Hauptsprache, Englisch liegt unter `/en/` mit englischen Pfaden (`/en/principles/`, `/en/statutes/`, `/en/members/`, `/en/karlsruhe/`, `/en/legal-notice/`, `/en/privacy/`). Welche Seiten zusammengehören, steht in `ROUTES` in `src/i18n.ts`; daraus entstehen der Sprachumschalter im Kopf und die `hreflang`-Verweise für Suchmaschinen. Warum eigene englische Seiten statt einer automatischen Übersetzung: Leitbild und Satzung sind beschlossene Texte, und jede Zahl ist geprüft. Die englischen Fassungen von Leitbild, Satzung, Impressum und Datenschutz tragen deshalb den Hinweis, dass nur die deutsche Fassung verbindlich ist.
+
 ## Stack
 
 | Teil | Wahl | Warum |
