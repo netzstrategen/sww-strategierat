@@ -58,6 +58,13 @@ nav.main a{display:block;padding:8px 12px;font:700 16px/22px var(--sans);color:v
 nav.main a:hover{color:var(--accent)}
 nav.main a[aria-current="page"]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
 @media (max-width:760px){.bar{gap:4px}.brand img{height:40px}nav.main{width:100%;overflow-x:auto;margin-inline:-12px}nav.main ul{flex-wrap:nowrap}}
+/* Sprachumschalter: aktuelle Sprache als Text, die andere als Link. Desktop rechts neben dem Menü, mobil neben dem Logo. */
+.bar .main{margin-left:auto}
+nav.lang{display:flex;align-items:center;gap:2px;font:700 14px/20px var(--sans);letter-spacing:.06em}
+nav.lang .lc{display:block;padding:6px 8px;border-radius:4px;color:var(--muted)}
+nav.lang a.lc{color:var(--text);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+nav.lang a.lc:hover{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+@media (max-width:760px){nav.lang{order:2;margin-left:auto}nav.main{order:3;margin-left:-12px}}
 
 /* Seiten */
 .page[hidden]{display:none}
@@ -288,3 +295,6 @@ nav.main a{white-space:nowrap}
   table.stack-m tr.sum{border-bottom:1.5px solid var(--ink)}
 }
 @media (max-width:420px){nav.main a{padding:8px 6px;font-size:15px}}
+/* Hinweis auf unverbindliche Übersetzung, direkt unter dem Seitenkopf */
+.band.band-note{padding-block:32px}
+.note a{color:var(--notice-text);text-decoration:underline;text-decoration-thickness:1px}

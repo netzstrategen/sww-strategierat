@@ -91,54 +91,83 @@
       "wert": "308.632",
       "label": "Einwohnerinnen und Einwohner",
       "stand": "31.03.2026",
-      "quelle": "ihkKurz"
+      "quelle": "ihkKurz",
+      "wert_en": "308,632",
+      "label_en": "residents",
+      "stand_en": "31.03.2026"
     },
     {
       "wert": "189.689",
       "label": "sozialversicherungspflichtig Beschäftigte am Arbeitsort",
       "stand": "30.06.2024",
       "quelle": "jb5",
-      "tabelle": "Tabelle 511"
+      "tabelle": "Tabelle 511",
+      "wert_en": "189,689",
+      "label_en": "employees subject to social insurance contributions, at place of work",
+      "tabelle_en": "Table 511",
+      "stand_en": "30.06.2024"
     },
     {
       "wert": "111.610",
       "label": "Einpendlerinnen und Einpendler",
       "stand": "30.06.2024",
       "quelle": "jb5",
-      "tabelle": "Tabelle 504"
+      "tabelle": "Tabelle 504",
+      "wert_en": "111,610",
+      "label_en": "in-commuters",
+      "tabelle_en": "Table 504",
+      "stand_en": "30.06.2024"
     },
     {
       "wert": "26,8 Mrd. €",
       "label": "Bruttoinlandsprodukt",
       "stand": "2024",
-      "quelle": "ihkKurz"
+      "quelle": "ihkKurz",
+      "wert_en": "€26.8 bn",
+      "label_en": "gross domestic product",
+      "stand_en": "2024"
     },
     {
       "wert": "21.037",
       "label": "IHK-zugehörige Unternehmen",
       "stand": "01.01.2026",
-      "quelle": "ihkUnt"
+      "quelle": "ihkUnt",
+      "wert_en": "21,037",
+      "label_en": "companies belonging to the IHK (Chamber of Industry and Commerce)",
+      "stand_en": "01.01.2026"
     },
     {
       "wert": "1.726",
       "label": "Unternehmen des Handwerks",
       "stand": "2023",
       "quelle": "jb5",
-      "tabelle": "Tabelle 527"
+      "tabelle": "Tabelle 527",
+      "wert_en": "1,726",
+      "label_en": "craft businesses",
+      "tabelle_en": "Table 527",
+      "stand_en": "2023"
     },
     {
       "wert": "38.226",
       "label": "Studierende an neun Hochschulen",
       "stand": "WS 2024/25",
       "quelle": "jb8",
-      "tabelle": "Tabelle 817"
+      "tabelle": "Tabelle 817",
+      "wert_en": "38,226",
+      "label_en": "students at nine universities",
+      "tabelle_en": "Table 817",
+      "stand_en": "winter semester 2024/25"
     },
     {
       "wert": "18.543",
       "label": "Beschäftigte in der IT-Dienstleistung, 9,8 % aller Beschäftigten",
       "stand": "30.06.2024",
       "quelle": "jb5",
-      "tabelle": "Tabelle 508"
+      "tabelle": "Tabelle 508",
+      "wert_en": "18,543",
+      "label_en": "employees in IT services, 9.8% of all employees",
+      "tabelle_en": "Table 508",
+      "stand_en": "30.06.2024"
     }
   ],
   "beschaeftigte": {
@@ -147,52 +176,64 @@
     "zeilen": [
       {
         "label": "Handel, Instandhaltung und Reparatur von Kfz",
-        "wert": 24443
+        "wert": 24443,
+        "label_en": "Trade, maintenance and repair of motor vehicles"
       },
       {
         "label": "Gesundheits- und Sozialwesen",
-        "wert": 23613
+        "wert": 23613,
+        "label_en": "Health and social work"
       },
       {
         "label": "Information und Kommunikation",
         "wert": 23084,
         "darunter": {
           "label": "darunter IT-Dienstleistungen",
-          "wert": 18543
-        }
+          "wert": 18543,
+          "label_en": "of which IT services"
+        },
+        "label_en": "Information and communication"
       },
       {
         "label": "Freiberufliche, wissenschaftliche und technische Dienstleistungen",
-        "wert": 22450
+        "wert": 22450,
+        "label_en": "Professional, scientific and technical services"
       },
       {
         "label": "Verarbeitendes Gewerbe",
-        "wert": 17673
+        "wert": 17673,
+        "label_en": "Manufacturing"
       },
       {
         "label": "Öffentliche Verwaltung, Sozialversicherung",
-        "wert": 14216
+        "wert": 14216,
+        "label_en": "Public administration, social security"
       },
       {
         "label": "Sonstige Unternehmensdienstleister",
-        "wert": 12004
+        "wert": 12004,
+        "label_en": "Other business services"
       },
       {
         "label": "Verkehr und Lagerei",
-        "wert": 11476
+        "wert": 11476,
+        "label_en": "Transport and storage"
       },
       {
         "label": "Finanz- und Versicherungsdienstleister",
-        "wert": 10467
+        "wert": 10467,
+        "label_en": "Financial and insurance services"
       },
       {
         "label": "Baugewerbe",
-        "wert": 7132
+        "wert": 7132,
+        "label_en": "Construction"
       },
       {
         "label": "Übrige Wirtschaftsabschnitte",
         "wert": 23131,
-        "rest": true
+        "rest": true,
+        "label_en": "Other sections of the economy"
       }
     ]
   },
@@ -202,40 +243,50 @@
     "zeilen": [
       {
         "label": "Grundstücks- und Wohnungswesen, freiberufliche, wissenschaftliche, technische und sonstige wirtschaftliche Dienstleistungen",
-        "wert": 7215
+        "wert": 7215,
+        "label_en": "Real estate, professional, scientific, technical and other business services"
       },
       {
         "label": "Handel",
-        "wert": 3719
+        "wert": 3719,
+        "label_en": "Trade"
       },
       {
         "label": "Sonstige Dienstleistungen",
-        "wert": 2764
+        "wert": 2764,
+        "label_en": "Other services"
       },
       {
         "label": "Information und Kommunikation",
-        "wert": 2308
+        "wert": 2308,
+        "label_en": "Information and communication"
       },
       {
         "label": "Produzierendes Gewerbe",
         "wert": 1976,
-        "hinweis": "darunter Verarbeitendes Gewerbe 988, Baugewerbe 736"
+        "hinweis": "darunter Verarbeitendes Gewerbe 988, Baugewerbe 736",
+        "label_en": "Production",
+        "hinweis_en": "of which manufacturing 988, construction 736"
       },
       {
         "label": "Finanz- und Versicherungsdienstleistungen",
-        "wert": 1458
+        "wert": 1458,
+        "label_en": "Financial and insurance services"
       },
       {
         "label": "Gastgewerbe",
-        "wert": 1047
+        "wert": 1047,
+        "label_en": "Hospitality"
       },
       {
         "label": "Verkehr und Lagerei",
-        "wert": 508
+        "wert": 508,
+        "label_en": "Transport and storage"
       },
       {
         "label": "Land- und Forstwirtschaft, Fischerei",
-        "wert": 42
+        "wert": 42,
+        "label_en": "Agriculture, forestry, fishing"
       }
     ]
   },
@@ -244,83 +295,109 @@
       "name": "Karlsruher Institut für Technologie (KIT)",
       "studierende": 22761,
       "faecher": "Architektur, Bau-, Geo- und Umweltwissenschaften, Chemie und Biowissenschaften, Chemieingenieurwesen, Elektrotechnik, Informatik, Maschinenbau, Mathematik, Physik, Wirtschafts-, Geistes- und Sozialwissenschaften; 112 Studiengänge im Wintersemester 2025/26",
-      "quelle": "kitFlyer"
+      "quelle": "kitFlyer",
+      "name_en": "Karlsruhe Institute of Technology (KIT)",
+      "faecher_en": "Architecture, civil, geo and environmental sciences, chemistry and biosciences, chemical engineering, electrical engineering, computer science, mechanical engineering, mathematics, physics, economics, humanities and social sciences; 112 degree programmes in the winter semester 2025/26"
     },
     {
       "name": "Hochschule Karlsruhe (HKA)",
       "studierende": 7183,
       "faecher": "Architektur und Bauwesen, Elektro- und Informationstechnik, Informatik und Wirtschaftsinformatik, Informationsmanagement und Medien, Maschinenbau und Mechatronik, Wirtschaft; sechs Fakultäten",
-      "quelle": "hka"
+      "quelle": "hka",
+      "name_en": "Karlsruhe University of Applied Sciences (HKA)",
+      "faecher_en": "Architecture and civil engineering, electrical engineering and information technology, computer science and business information systems, information management and media, mechanical engineering and mechatronics, business; six faculties"
     },
     {
       "name": "Pädagogische Hochschule Karlsruhe",
-      "studierende": 3419
+      "studierende": 3419,
+      "name_en": "Karlsruhe University of Education"
     },
     {
       "name": "Duale Hochschule Baden-Württemberg Karlsruhe",
       "studierende": 3106,
       "faecher": "Gesundheit, Technik und Wirtschaft; 19 duale Studiengänge",
-      "quelle": "dhbw"
+      "quelle": "dhbw",
+      "name_en": "Baden-Württemberg Cooperative State University Karlsruhe (DHBW)",
+      "faecher_en": "Health, engineering and business; 19 dual study programmes"
     },
     {
       "name": "Hochschule für Musik Karlsruhe",
-      "studierende": 572
+      "studierende": 572,
+      "name_en": "Karlsruhe University of Music"
     },
     {
       "name": "Staatliche Hochschule für Gestaltung Karlsruhe",
-      "studierende": 368
+      "studierende": 368,
+      "name_en": "Karlsruhe University of Arts and Design (HfG)"
     },
     {
       "name": "Staatliche Akademie der Bildenden Künste Karlsruhe",
-      "studierende": 366
+      "studierende": 366,
+      "name_en": "State Academy of Fine Arts Karlsruhe"
     },
     {
       "name": "FOM Hochschule für Oekonomie & Management (privat)",
-      "studierende": 260
+      "studierende": 260,
+      "name_en": "FOM University of Applied Sciences for Economics & Management (private)"
     },
     {
       "name": "Karlshochschule International University (privat)",
-      "studierende": 191
+      "studierende": 191,
+      "name_en": "Karlshochschule International University (private)"
     }
   ],
   "forschung": [
     {
       "name": "Karlsruher Institut für Technologie (KIT), Campus Süd",
-      "zusatz": "mit den KIT-Zentren, unter anderem Energie, Mobilitätssysteme sowie Klima und Umwelt"
+      "zusatz": "mit den KIT-Zentren, unter anderem Energie, Mobilitätssysteme sowie Klima und Umwelt",
+      "name_en": "Karlsruhe Institute of Technology (KIT), Campus South",
+      "zusatz_en": "with the KIT Centers, including Energy, Mobility Systems and Climate and Environment"
     },
     {
-      "name": "Fraunhofer-Institut für Optronik, Systemtechnik und Bildauswertung (IOSB)"
+      "name": "Fraunhofer-Institut für Optronik, Systemtechnik und Bildauswertung (IOSB)",
+      "name_en": "Fraunhofer Institute of Optronics, System Technologies and Image Exploitation (IOSB)"
     },
     {
       "name": "Fraunhofer-Institut für System- und Innovationsforschung (ISI)",
       "zusatz": "rund 390 Mitarbeitende",
-      "quelle": "isi"
+      "quelle": "isi",
+      "name_en": "Fraunhofer Institute for Systems and Innovation Research (ISI)",
+      "zusatz_en": "around 390 staff"
     },
     {
       "name": "FZI Forschungszentrum Informatik",
       "zusatz": "268 Mitarbeitende, Stand 2025",
-      "quelle": "fzi"
+      "quelle": "fzi",
+      "name_en": "FZI Research Center for Information Technology",
+      "zusatz_en": "268 staff, as of 2025"
     },
     {
-      "name": "European Institute for Energy Research (EIFER)"
+      "name": "European Institute for Energy Research (EIFER)",
+      "name_en": "European Institute for Energy Research (EIFER)"
     },
     {
-      "name": "Bundesanstalt für Wasserbau"
+      "name": "Bundesanstalt für Wasserbau",
+      "name_en": "Federal Waterways Engineering and Research Institute (BAW)"
     },
     {
-      "name": "Max Rubner-Institut"
+      "name": "Max Rubner-Institut",
+      "name_en": "Max Rubner-Institut, Federal Research Institute of Nutrition and Food"
     },
     {
-      "name": "LUBW Landesanstalt für Umwelt Baden-Württemberg"
+      "name": "LUBW Landesanstalt für Umwelt Baden-Württemberg",
+      "name_en": "LUBW State Institute for the Environment Baden-Württemberg"
     },
     {
-      "name": "Landwirtschaftliches Technologiezentrum Augustenberg (LTZ)"
+      "name": "Landwirtschaftliches Technologiezentrum Augustenberg (LTZ)",
+      "name_en": "Agricultural Technology Centre Augustenberg (LTZ)"
     },
     {
-      "name": "TZW: DVGW-Technologiezentrum Wasser"
+      "name": "TZW: DVGW-Technologiezentrum Wasser",
+      "name_en": "TZW: DVGW Water Technology Center"
     },
     {
-      "name": "ZKM | Zentrum für Kunst und Medien, Badische Landesbibliothek, Badisches Landesmuseum, Staatliches Museum für Naturkunde"
+      "name": "ZKM | Zentrum für Kunst und Medien, Badische Landesbibliothek, Badisches Landesmuseum, Staatliches Museum für Naturkunde",
+      "name_en": "ZKM | Center for Art and Media, Baden State Library, Baden State Museum, State Museum of Natural History"
     }
   ],
   "transfer": [
@@ -328,19 +405,28 @@
       "wert": "68",
       "text": "Ausgründungen und Start-ups aus dem KIT, dazu 38 Patentanmeldungen und 79 Erfindungsmeldungen",
       "stand": "2025, alle Standorte des KIT",
-      "quelle": "kit"
+      "quelle": "kit",
+      "wert_en": "68",
+      "text_en": "spin-offs and start-ups from KIT, plus 38 patent applications and 79 invention disclosures",
+      "stand_en": "2025, all KIT sites"
     },
     {
       "wert": "134",
       "text": "kleine und mittlere Unternehmen arbeiten mit dem FZI als Partner in Verbundprojekten",
       "stand": "2025",
-      "quelle": "fzi"
+      "quelle": "fzi",
+      "wert_en": "134",
+      "text_en": "small and medium-sized enterprises work with the FZI as partners in joint projects",
+      "stand_en": "2025"
     },
     {
       "wert": "37 %",
       "text": "des Betriebshaushalts von Fraunhofer IOSB stammen aus Erträgen der Wirtschaft, ein Rekordwert",
       "stand": "2025, alle Standorte des Instituts",
-      "quelle": "iosb"
+      "quelle": "iosb",
+      "wert_en": "37%",
+      "text_en": "of Fraunhofer IOSB’s operating budget comes from industry revenue, a record",
+      "stand_en": "2025, all sites of the institute"
     }
   ],
   "vergleich": [
@@ -349,35 +435,55 @@
       "von": "von 400 Kreisen und kreisfreien Städten",
       "was": "Zukunftsatlas, Gesamtrang",
       "stand": "2025",
-      "quelle": "prognos"
+      "quelle": "prognos",
+      "rang_en": "Rank 18",
+      "von_en": "of 400 districts and independent cities",
+      "was_en": "Zukunftsatlas (Future Atlas), overall rank",
+      "stand_en": "2025"
     },
     {
       "rang": "Rang 15",
       "von": "von 71 Städten",
       "was": "Städteranking, Niveauranking",
       "stand": "2026",
-      "quelle": "iw"
+      "quelle": "iw",
+      "rang_en": "Rank 15",
+      "von_en": "of 71 cities",
+      "was_en": "City ranking, level ranking",
+      "stand_en": "2026"
     },
     {
       "rang": "Rang 2",
       "von": "hinter München",
       "was": "Städteranking, Dichte der KI-Start-ups",
       "stand": "2026",
-      "quelle": "iw"
+      "quelle": "iw",
+      "rang_en": "Rank 2",
+      "von_en": "behind Munich",
+      "was_en": "City ranking, density of AI start-ups",
+      "stand_en": "2026"
     },
     {
       "rang": "Rang 8",
       "von": "der deutschen Städte, 16,5 Neugründungen je 100.000 Einwohner",
       "was": "Start-up-Neugründungen",
       "stand": "1. Halbjahr 2026",
-      "quelle": "suv"
+      "quelle": "suv",
+      "rang_en": "Rank 8",
+      "von_en": "of German cities, 16.5 new start-ups per 100,000 inhabitants",
+      "was_en": "New start-ups",
+      "stand_en": "first half of 2026"
     },
     {
       "rang": "Rang 20",
       "von": "im Gesamtranking",
       "was": "Smart City Index",
       "stand": "2025",
-      "quelle": "bitkom"
+      "quelle": "bitkom",
+      "rang_en": "Rank 20",
+      "von_en": "in the overall ranking",
+      "was_en": "Smart City Index",
+      "stand_en": "2025"
     }
   ],
   "verbaende": [
@@ -386,7 +492,10 @@
       "wert": "21.037",
       "text": "IHK-zugehörige Unternehmen, davon 2.308 in Information und Kommunikation",
       "stand": "01.01.2026",
-      "quelle": "ihkUnt"
+      "quelle": "ihkUnt",
+      "org_en": "IHK Karlsruhe (Chamber of Industry and Commerce)",
+      "wert_en": "21,037",
+      "text_en": "companies belonging to the IHK, of which 2,308 in information and communication"
     },
     {
       "org": "Handwerkskammer Karlsruhe",
@@ -394,14 +503,21 @@
       "text": "tätige Personen in 1.726 Unternehmen des Handwerks, 2,34 Mrd. € Umsatz",
       "stand": "2023",
       "quelle": "jb5",
-      "tabelle": "Tabelle 527"
+      "tabelle": "Tabelle 527",
+      "org_en": "Handwerkskammer Karlsruhe (Chamber of Crafts)",
+      "wert_en": "15,899",
+      "text_en": "people working in 1,726 craft businesses, €2.34 bn turnover",
+      "tabelle_en": "Table 527"
     },
     {
       "org": "CyberForum",
       "wert": "60",
       "text": "technologieorientierte Gründungen im CyberLab, dem Start-up-Accelerator des CyberForums",
       "stand": "2025",
-      "quelle": "cyfo"
+      "quelle": "cyfo",
+      "org_en": "CyberForum",
+      "wert_en": "60",
+      "text_en": "technology-oriented start-ups supported by CyberLab, the start-up accelerator of the CyberForum"
     },
     {
       "org": "Badischer Sportbund Nord",
@@ -409,14 +525,22 @@
       "text": "Mitglieder in Karlsruher Sportvereinen, aktive und passive",
       "stand": "2025",
       "quelle": "jb9",
-      "tabelle": "Tabelle 926"
+      "tabelle": "Tabelle 926",
+      "org_en": "Badischer Sportbund Nord (regional sports federation)",
+      "wert_en": "104,611",
+      "text_en": "members of Karlsruhe sports clubs, active and passive",
+      "tabelle_en": "Table 926"
     },
     {
       "org": "Einzelhandel",
       "wert": "108,7",
       "text": "Einzelhandelszentralität (Bundesdurchschnitt 100), 2.421 Mio. € Einzelhandelsumsatz",
       "stand": "2026",
-      "quelle": "ihkEh"
+      "quelle": "ihkEh",
+      "org_en": "Retail",
+      "wert_en": "108.7",
+      "text_en": "retail centrality (national average 100), €2,421 m retail turnover"
     }
-  ]
+  ],
+  "_hinweis_en": "Felder mit der Endung _en sind die englischen Fassungen für /en/karlsruhe/. Zahlen dort im englischen Format. Quellennamen bleiben im Original."
 }

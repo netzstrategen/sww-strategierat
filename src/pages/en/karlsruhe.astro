@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import d from '../../data/standort.json';
+import { date } from '../../i18n';
+
+type QKey = keyof typeof d.quellen;
+const q = (k: string) => d.quellen[k as QKey];
+const n = (x: number) => x.toLocaleString('en-GB');
+const pct = (x: number, total: number) => ((x / total) * 100).toFixed(1);
+// Stichtage im Format TT.MM.JJJJ werden ausgeschrieben, Jahreszahlen bleiben.
+const when = (s: string) => date('en', s);
+
+const b = d.beschaeftigte;
+const bMax = Math.max(...b.zeilen.filter((z) => !z.rest).map((z) => z.wert));
+const u = d.unternehmen;
+const uMax = Math.max(...u.zeilen.map((z) => z.wert));
+const hTotal = d.hochschulen.reduce((s, h) => s + h.studierende, 0);
+const ikt = b.zeilen.find((z) => z.label.startsWith('Information'))!.wert;
+const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
+---
+<Base title="Karlsruhe in figures" description="Business, science and research in the city of Karlsruhe in figures: employment, companies, universities, research, transfer and rankings, each figure with its date and source.">
+  <section class="phead inv"><div class="wrap">
+    <p class="over">Karlsruhe as a location</p>
+    <h1>Business and science in the city of Karlsruhe</h1>
+    <p class="lead">The breadth and depth of the location, brought together from public sources. Every figure refers to the city of Karlsruhe, states its date and links to its source.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <div>
+      <p class="over">Overview</p>
+      <h2>A city of technology and knowledge</h2>
+      <div class="prose" style="margin-top:20px">
+        <p>Almost one in four employees subject to social insurance contributions in Karlsruhe works in information and communication or in professional, scientific and technical services ({pct(ikt + fwt, b.insgesamt)}%). IT services alone employ {n(18543)} people.</p>
+        <p>Nine universities with {n(hTotal)} students and numerous research institutions are located within the city limits. They give rise to new companies: for 2025, KIT reports 68 spin-offs and start-ups across all its sites.</p>
+        <p>This page does not replace official statistics. It brings together what is otherwise scattered and refers to the original for everything else. Most sources are in German.</p>
+      </div>
+    </div>
+    <div class="facts" aria-label="Karlsruhe at a glance">
+      <div class="fact"><b>9</b><span>universities with {n(hTotal)} students (winter semester 2024/25)</span></div>
+      <div class="fact"><b>{n(u.insgesamt)}</b><span>companies belonging to the IHK ({when(u.stand)})</span></div>
+      <div class="fact"><b>9.8%</b><span>of employees work in IT services ({when(b.stand)})</span></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="figures"><div class="wrap">
+    <div class="shead"><p class="over">The city in figures</p><h2>Eight key figures with date and source</h2></div>
+    <dl class="kpis">
+      {d.kennzahlen.map((k) => (
+        <div class="kpi">
+          <dt>{k.label_en}</dt>
+          <dd class="v">{k.wert_en}</dd>
+          <dd class="src">As of {when(k.stand_en)} · <a href={q(k.quelle).url} hreflang="de">{q(k.quelle).name}{k.tabelle_en ? `, ${k.tabelle_en}` : ''}</a></dd>
+        </div>
+      ))}
+    </dl>
+  </div></section>
+
+  <section class="band" id="sectors"><div class="wrap">
+    <div class="shead"><p class="over">The economy by sector</p><h2>Where people in Karlsruhe work</h2><p class="lead">Employees subject to social insurance contributions at their place of work, by section of the economy, as of {when(b.stand)}.</p></div>
+    <div class="bars" role="list">
+      {b.zeilen.map((z) => (
+        <>
+          <div class={`bar-row${z.rest ? ' rest' : ''}`} role="listitem">
+            <span class="bl">{z.label_en}</span>
+            <span class="bt"><span class="bf" style={`width:${z.rest ? 0 : (z.wert / bMax) * 100}%`}></span></span>
+            <span class="bv">{n(z.wert)} <small>{pct(z.wert, b.insgesamt)}%</small></span>
+          </div>
+          {z.darunter && (
+            <div class="bar-row sub" role="listitem">
+              <span class="bl">{z.darunter.label_en}</span>
+              <span class="bt"><span class="bf" style={`width:${(z.darunter.wert / bMax) * 100}%`}></span></span>
+              <span class="bv">{n(z.darunter.wert)} <small>{pct(z.darunter.wert, b.insgesamt)}%</small></span>
+            </div>
+          )}
+        </>
+      ))}
+      <div class="bar-row total" role="listitem"><span class="bl">Total</span><span class="bt"></span><span class="bv">{n(b.insgesamt)} <small>100%</small></span></div>
+    </div>
+    <p class="cap src-line">Source: <a href={q('jb5').url} hreflang="de">{q('jb5').name}, Tables 508 and 511</a>. The total includes cases without information on the section of the economy.</p>
+
+    <div class="shead" style="margin-top:56px"><h3 class="gh">Companies by main sector</h3><p>Companies in the city of Karlsruhe belonging to the IHK (Chamber of Industry and Commerce), as of {when(u.stand)}. A total of {n(u.insgesamt)} companies, excluding cooperatives.</p></div>
+    <div class="bars" role="list">
+      {u.zeilen.map((z) => (
+        <div class="bar-row" role="listitem">
+          <span class="bl">{z.label_en}{z.hinweis_en && <small class="hint">{z.hinweis_en}</small>}</span>
+          <span class="bt"><span class="bf alt" style={`width:${(z.wert / uMax) * 100}%`}></span></span>
+          <span class="bv">{n(z.wert)}</span>
+        </div>
+      ))}
+    </div>
+    <p class="cap src-line">Source: <a href={q('ihkUnt').url} hreflang="de">{q('ihkUnt').name}</a>.</p>
+
+    <div class="note-key">
+      <p><strong>Crafts:</strong> {n(1726)} craft businesses with {n(15899)} people working in them and €2.34&nbsp;bn turnover (2023). The largest group is the finishing trades with 654 businesses. Source: <a href={q('jb5').url} hreflang="de">{q('jb5').name}, Table 527</a>.</p>
+    </div>
+  </div></section>
+
+  <section class="band" id="universities"><div class="wrap">
+    <div class="shead"><p class="over">Universities and study</p><h2>Nine universities, {n(hTotal)} students</h2><p class="lead">From engineering and computer science through business to music, design and fine arts.</p></div>
+    <div class="tw"><table class="stack-m">
+      <thead><tr><th scope="col">University</th><th scope="col" class="num">Students, winter semester 2024/25</th><th scope="col">Fields of study</th></tr></thead>
+      <tbody>
+        {d.hochschulen.map((h) => (
+          <tr><td class="nm wrap-nm">{h.name_en}</td><td class="num" data-l="Students, winter semester 2024/25">{n(h.studierende)}</td><td class="opt">{h.faecher_en ? <>{h.faecher_en} (<a href={q(h.quelle!).url}>source</a>)</> : <span class="muted" aria-label="not stated">–</span>}</td></tr>
+        ))}
+        <tr class="sum"><td class="nm">Total</td><td class="num">{n(hTotal)}</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap src-line">Students: <a href={q('jb8').url} hreflang="de">{q('jb8').name}, Table 817</a>. Fields of study as published by the universities.</p>
+  </div></section>
+
+  <section class="band" id="research"><div class="wrap">
+    <div class="shead"><p class="over">Research in the city</p><h2>Research institutions within the city limits</h2><p class="lead">Only some institutions publish staff numbers. Where they are missing, the institution is listed without a figure.</p></div>
+    <ul class="inst">
+      {d.forschung.map((f) => (
+        <li><span class="in">{f.name_en}</span>{f.zusatz_en && <span class="iz">{f.zusatz_en}{f.quelle && <> · <a href={q(f.quelle).url}>source</a></>}</span>}</li>
+      ))}
+    </ul>
+    <p class="cap src-line">Selection based on <a href={q('duf').url} hreflang="de">{q('duf').name}</a>. Institutions based outside the city limits, for example in Eggenstein-Leopoldshafen or Pfinztal, are not listed here.</p>
+  </div></section>
+
+  <section class="band" id="transfer"><div class="wrap">
+    <div class="shead"><p class="over">From research to business</p><h2>Spin-offs, partnerships, revenue</h2><p class="lead">So far, only some institutions publish transfer figures. Where a figure covers all sites of an institution, this is stated. Start-ups from CyberLab are listed under the associations on the council.</p></div>
+    <div class="tcards three">
+      {d.transfer.map((t) => (
+        <article class="tcard"><b>{t.wert_en}</b><p>{t.text_en}</p><p class="cap">As of {t.stand_en} · <a href={q(t.quelle).url}>{q(t.quelle).name}</a></p></article>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="band" id="associations"><div class="wrap">
+    <div class="shead"><p class="over">Chambers and associations on the council</p><h2>What the organisations on the council show for the city</h2><p class="lead">Key figures from the chambers and associations represented on the council, where available for the city of Karlsruhe.</p></div>
+    <div class="tcards three">
+      {d.verbaende.map((v) => (
+        <article class="tcard"><p class="over">{v.org_en}</p><b>{v.wert_en}</b><p>{v.text_en}</p><p class="cap">As of {when(v.stand)} · <a href={q(v.quelle).url}>{q(v.quelle).name}{v.tabelle_en ? `, ${v.tabelle_en}` : ''}</a></p></article>
+      ))}
+    </div>
+    <p class="cap src-line">CyberLab is based in Karlsruhe; the start-ups it supports may also come from the surrounding area.</p>
+  </div></section>
+
+  <section class="band" id="comparison"><div class="wrap">
+    <div class="shead"><p class="over">Karlsruhe in comparison</p><h2>How studies rank the city</h2><p class="lead">Rankings that assess the city of Karlsruhe, with year and source. They measure different things and cannot be offset against each other.</p></div>
+    <div class="tw"><table class="stack-m">
+      <thead><tr><th scope="col">Study</th><th scope="col">Ranking</th><th scope="col">As of</th></tr></thead>
+      <tbody>
+        {d.vergleich.map((v) => (
+          <tr><td><a href={q(v.quelle).url}>{q(v.quelle).name.split(',')[0]}</a>: {v.was_en}</td><td><strong>{v.rang_en}</strong> {v.von_en}</td><td class="nm">{v.stand_en}</td></tr>
+        ))}
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="band" id="differences"><div class="wrap">
+    <div class="shead"><p class="over">Why figures differ</p><h2>What lies behind different figures</h2></div>
+    <dl class="faq">
+      <div><dt>Universities</dt><dd>Depending on the source, more than nine universities are mentioned. The leaflet “Daten und Fakten” also lists the state seminars for teacher training and the students of the FernUniversität in Hagen. This page counts the nine universities for which the Statistical Yearbook reports students.</dd></div>
+      <div><dt>Companies and businesses</dt><dd>The IHK counts the companies belonging to it, the crafts statistics count craft businesses. The two counts may overlap and are therefore not added together.</dd></div>
+      <div><dt>Employees</dt><dd>For 30 June 2025, the IHK already reports {n(204617)} employees. This page consistently uses the figures of the Statistical Yearbook as of 30 June 2024 so that the total and the sectors match.</dd></div>
+      <div><dt>Gross domestic product</dt><dd>The gross domestic product of the districts is recalculated regularly. The figure given is the one calculated as of August 2025.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="shead"><p class="over">Read more</p><h2>The original sources</h2><p class="lead">Most sources are published in German.</p></div>
+    <ul class="srclist">
+      {Object.values(d.quellen).map((s) => <li><a href={s.url}>{s.name}</a></li>)}
+    </ul>
+    <p class="cap" style="margin-top:24px">Compiled by the Strategierat Wirtschaft &amp; Wissenschaft Karlsruhe. Compilation as of {when(d.stand)}. We welcome notes on more recent figures: <a href="mailto:kontakt@strategierat-karlsruhe.de">kontakt@strategierat-karlsruhe.de</a>.</p>
+  </div></section>
+</Base>
