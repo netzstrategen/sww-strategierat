@@ -17,7 +17,7 @@ const praes = new Set(gremium.praesidium.map((p) => p.name));
         </tbody></table></div>
       </>
     ))}
-    <div class="shead" style="margin-top:24px"><p class="over">Guests · 9</p><h2>Guests of the council</h2><p class="lead">Guests have all rights except the right to vote (§&nbsp;4 (6) of the statutes). The Lord Mayor and the Mayor for Economic Affairs are listed first, followed by the others in alphabetical order.</p></div>
+    <div class="shead" style="margin-top:24px"><p class="over">Guests · 9</p><h2>Guests of the council</h2><p class="lead">Guests have all rights except the right to vote (§&nbsp;4 (6) of the statutes). The Mayor of Karlsruhe and the Mayor for Economic Affairs are listed first, followed by the others in alphabetical order.</p></div>
     <div class="tw"><table><thead><tr><th scope="col">Name</th><th scope="col">Institution</th><th scope="col">Position</th></tr></thead><tbody>{gremium.gaeste.map((m) => <tr><td class="nm">{m.name}</td><td>{tr('en', en.organisation, m.institution)}</td><td>{tr('en', en.funktion, m.funktion)}</td></tr>)}</tbody></table></div>
     <p class="cap" style="margin-top:12px">Company and institution names are given in their original form. Positions are translated.</p>
   </div></section>

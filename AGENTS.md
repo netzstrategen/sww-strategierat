@@ -33,7 +33,7 @@ These come from the published privacy policy and the council's language rules. B
 ## Language rules (English copy)
 
 - British English. Dates as „28 September 2026“, numbers as „1,234“ and „9.8%“, money as „€2.34 bn“.
-- Fixed terms: Strategierat Wirtschaft & Wissenschaft stays as the name (gloss once: Strategy Council for Business and Science); Präsidium = Executive Committee; Vorsitzender = Chair; Stadtverwaltung = city administration; Stadtspitze = city leadership; Oberbürgermeister = Lord Mayor; Wirtschaftsbürgermeisterin = Mayor for Economic Affairs; Leitbild = principles; Satzung = statutes; Pate = sponsor; Kammern, Verbände, Zivilgesellschaften = chambers, associations and civil society.
+- Fixed terms: Strategierat Wirtschaft & Wissenschaft stays as the name (gloss once: Strategy Council for Business and Science); Präsidium = Executive Committee; Vorsitzender = Chair; Stadtverwaltung = city administration; Stadtspitze = city leadership; Oberbürgermeister = Mayor of Karlsruhe (short: Mayor); Wirtschaftsbürgermeisterin = Mayor for Economic Affairs; Leitbild = principles; Satzung = statutes; Pate = sponsor; Kammern, Verbände, Zivilgesellschaften = chambers, associations and civil society.
 - Company and institution names stay in the original; only „Stadt Karlsruhe“ becomes „City of Karlsruhe“.
 - The same content rules apply as for German: mutual advice, no em dashes, no invented figures.
 
