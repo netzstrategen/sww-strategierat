@@ -12,7 +12,7 @@ const canonical = new URL(path, Astro.site);
 const other = counterpart(path);
 // hreflang nur für Seiten mit echtem Gegenstück (nicht für die 404-Seite).
 const pair = ROUTES.find(([de, en]) => de === path || en === path);
-const stand = '30.11.2026';
+const stand = '05.12.2026';
 const homeHref = lang === 'de' ? '/' : '/en/';
 ---
 <!doctype html>
