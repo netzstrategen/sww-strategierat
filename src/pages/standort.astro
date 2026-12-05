@@ -14,6 +14,9 @@ const uMax = Math.max(...u.zeilen.map((z) => z.wert));
 const hTotal = d.hochschulen.reduce((n, h) => n + h.studierende, 0);
 const ikt = b.zeilen.find((z) => z.label.startsWith('Information'))!.wert;
 const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
+const it = b.zeilen.find((z) => z.darunter)!.darunter!.wert;
+const hw = d.handwerk;
+const sem = d.semester;
 ---
 <Base title="Standort Karlsruhe" description="Wirtschaft, Wissenschaft und Forschung in der Stadt Karlsruhe in Zahlen: Beschäftigte, Unternehmen, Hochschulen, Forschung, Transfer und Rankings, jede Zahl mit Stand und Quelle.">
   <section class="phead inv"><div class="wrap">
@@ -27,15 +30,15 @@ const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
       <p class="over">Einordnung</p>
       <h2>Eine Stadt der Technologie und des Wissens</h2>
       <div class="prose" style="margin-top:20px">
-        <p>Fast jede vierte sozialversicherungspflichtig beschäftigte Person in Karlsruhe arbeitet in Information und Kommunikation oder in freiberuflichen, wissenschaftlichen und technischen Dienstleistungen ({pct(ikt + fwt, b.insgesamt)}&nbsp;%). Allein die IT-Dienstleistung beschäftigt {de(18543)} Menschen.</p>
+        <p>Mehr als jede vierte sozialversicherungspflichtig beschäftigte Person in Karlsruhe arbeitet in Information und Kommunikation oder in freiberuflichen, wissenschaftlichen und technischen Dienstleistungen ({pct(ikt + fwt, b.insgesamt)}&nbsp;%). Allein die IT-Dienstleistung beschäftigt {de(it)} Menschen.</p>
         <p>Neun Hochschulen mit {de(hTotal)} Studierenden und zahlreiche Forschungseinrichtungen liegen innerhalb der Stadtgrenze. Aus ihnen entstehen neue Unternehmen: Das KIT meldet für 2025 an allen Standorten 68 Ausgründungen und Start-ups.</p>
         <p>Diese Seite ersetzt keine Statistik. Sie führt zusammen, was sonst verstreut steht, und verweist für alles Weitere auf das Original.</p>
       </div>
     </div>
     <div class="facts" aria-label="Karlsruhe in Kürze">
-      <div class="fact"><b>9</b><span>Hochschulen mit {de(hTotal)} Studierenden (WS 2024/25)</span></div>
+      <div class="fact"><b>9</b><span>Hochschulen mit {de(hTotal)} Studierenden ({sem.de})</span></div>
       <div class="fact"><b>{de(u.insgesamt)}</b><span>IHK-zugehörige Unternehmen (01.01.2026)</span></div>
-      <div class="fact"><b>9,8&nbsp;%</b><span>der Beschäftigten arbeiten in der IT-Dienstleistung (30.06.2024)</span></div>
+      <div class="fact"><b>{pct(it, b.insgesamt)}&nbsp;%</b><span>der Beschäftigten arbeiten in der IT-Dienstleistung ({b.stand})</span></div>
     </div>
   </div></section>
 
@@ -88,17 +91,17 @@ const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
     <p class="cap src-line">Quelle: <a href={q('ihkUnt').url}>{q('ihkUnt').name}</a>.</p>
 
     <div class="note-key">
-      <p><strong>Handwerk:</strong> {de(1726)} Unternehmen des Handwerks mit {de(15899)} tätigen Personen und 2,34&nbsp;Mrd.&nbsp;€ Umsatz (2023). Die größte Gruppe ist das Ausbaugewerbe mit 654 Unternehmen. Quelle: <a href={q('jb5').url}>{q('jb5').name}, Tabelle 527</a>.</p>
+      <p><strong>Handwerk:</strong> {de(hw.unternehmen)} Unternehmen des Handwerks mit {de(hw.personen)} tätigen Personen und {hw.umsatz} Umsatz ({hw.jahr}). Die größte Gruppe ist das {hw.gruppe} mit {de(hw.gruppe_anzahl)} Unternehmen. Quelle: <a href={q(hw.quelle).url}>{q(hw.quelle).name}, {hw.tabelle}</a>.</p>
     </div>
   </div></section>
 
   <section class="band" id="hochschulen"><div class="wrap">
     <div class="shead"><p class="over">Hochschulen und Studium</p><h2>Neun Hochschulen, {de(hTotal)} Studierende</h2><p class="lead">Von Ingenieurwissenschaften und Informatik über Wirtschaft bis zu Musik, Gestaltung und Bildender Kunst.</p></div>
     <div class="tw"><table class="stack-m">
-      <thead><tr><th scope="col">Hochschule</th><th scope="col" class="num">Studierende WS 2024/25</th><th scope="col">Fachrichtungen</th></tr></thead>
+      <thead><tr><th scope="col">Hochschule</th><th scope="col" class="num">Studierende {sem.de}</th><th scope="col">Fachrichtungen</th></tr></thead>
       <tbody>
         {d.hochschulen.map((h) => (
-          <tr><td class="nm wrap-nm">{h.name}</td><td class="num" data-l="Studierende WS 2024/25">{de(h.studierende)}</td><td class="opt">{h.faecher ? <>{h.faecher} (<a href={q(h.quelle!).url}>Quelle</a>)</> : <span class="muted" aria-label="keine Angabe">–</span>}</td></tr>
+          <tr><td class="nm wrap-nm">{h.name}</td><td class="num" data-l={`Studierende ${sem.de}`}>{de(h.studierende)}</td><td class="opt">{h.faecher ? <>{h.faecher} (<a href={q(h.quelle!).url}>Quelle</a>)</> : <span class="muted" aria-label="keine Angabe">–</span>}</td></tr>
         ))}
         <tr class="sum"><td class="nm">Insgesamt</td><td class="num">{de(hTotal)}</td><td></td></tr>
       </tbody>
@@ -152,7 +155,7 @@ const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
     <dl class="faq">
       <div><dt>Hochschulen</dt><dd>Je nach Quelle werden mehr als neun Hochschulen genannt. Das Faltblatt „Daten und Fakten“ führt zusätzlich die Staatlichen Seminare für Didaktik und Lehrerbildung und die Studierenden der FernUniversität in Hagen. Diese Seite zählt die neun Hochschulen, für die das Statistische Jahrbuch Studierende ausweist.</dd></div>
       <div><dt>Unternehmen und Betriebe</dt><dd>Die IHK zählt ihre zugehörigen Unternehmen, die Handwerksstatistik die Unternehmen des Handwerks. Beide Zählungen können sich überschneiden und werden deshalb nicht addiert.</dd></div>
-      <div><dt>Beschäftigte</dt><dd>Für den 30.06.2025 nennt die IHK bereits {de(204617)} Beschäftigte. Diese Seite nutzt durchgängig die Werte des Statistischen Jahrbuchs zum 30.06.2024, damit Gesamtzahl und Branchen zusammenpassen.</dd></div>
+      <div><dt>Einwohnerinnen und Einwohner</dt><dd>Die Seite nennt die Zahl aus der städtischen Bevölkerungsstatistik (Hauptwohnsitz). Andere Quellen nennen höhere Werte, etwa die IHK mit 308.632 zum 31.03.2026. Das Statistische Jahrbuch erläutert, dass die städtische Statistik von der amtlichen Einwohnerzahl des Landes abweicht.</dd></div>
       <div><dt>Bruttoinlandsprodukt</dt><dd>Das Bruttoinlandsprodukt der Kreise wird regelmäßig neu berechnet. Genannt ist der Wert mit Berechnungsstand August 2025.</dd></div>
     </dl>
   </div></section>

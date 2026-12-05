@@ -1,17 +1,21 @@
 {
-  "stand": "29.11.2026",
+  "stand": "05.12.2026",
   "quellen": {
+    "jb3": {
+      "name": "Statistisches Jahrbuch 2026, Kapitel 3",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2026/JB_2026_KAP_3.pdf"
+    },
     "jb5": {
-      "name": "Statistisches Jahrbuch 2025, Kapitel 5",
-      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/JB_2025_KAP_5.pdf"
+      "name": "Statistisches Jahrbuch 2026, Kapitel 5",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2026/JB_2026_KAP_5.pdf"
     },
     "jb8": {
-      "name": "Statistisches Jahrbuch 2025, Kapitel 8",
-      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/JB_2025_KAP_8.pdf"
+      "name": "Statistisches Jahrbuch 2026, Kapitel 8",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2026/JB_2026_KAP_8.pdf"
     },
     "jb9": {
-      "name": "Statistisches Jahrbuch 2025, Kapitel 9",
-      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/JB_2025_KAP_9.pdf"
+      "name": "Statistisches Jahrbuch 2026, Kapitel 9",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2026/JB_2026_KAP_9.pdf"
     },
     "duf": {
       "name": "Stadt Karlsruhe, Daten und Fakten 2025/2026",
@@ -88,35 +92,37 @@
   },
   "kennzahlen": [
     {
-      "wert": "308.632",
-      "label": "Einwohnerinnen und Einwohner",
-      "stand": "31.03.2026",
-      "quelle": "ihkKurz",
-      "wert_en": "308,632",
-      "label_en": "residents",
-      "stand_en": "31.03.2026"
+      "wert": "301.087",
+      "label": "Einwohnerinnen und Einwohner (Hauptwohnsitz)",
+      "stand": "31.12.2025",
+      "quelle": "jb3",
+      "wert_en": "301,087",
+      "label_en": "residents (main residence)",
+      "stand_en": "31.12.2025",
+      "tabelle": "Tabelle 319",
+      "tabelle_en": "Table 319"
     },
     {
-      "wert": "189.689",
+      "wert": "204.617",
       "label": "sozialversicherungspflichtig Beschäftigte am Arbeitsort",
-      "stand": "30.06.2024",
+      "stand": "30.06.2025",
       "quelle": "jb5",
       "tabelle": "Tabelle 511",
-      "wert_en": "189,689",
+      "wert_en": "204,617",
       "label_en": "employees subject to social insurance contributions, at place of work",
       "tabelle_en": "Table 511",
-      "stand_en": "30.06.2024"
+      "stand_en": "30.06.2025"
     },
     {
-      "wert": "111.610",
+      "wert": "120.770",
       "label": "Einpendlerinnen und Einpendler",
-      "stand": "30.06.2024",
+      "stand": "30.06.2025",
       "quelle": "jb5",
       "tabelle": "Tabelle 504",
-      "wert_en": "111,610",
+      "wert_en": "120,770",
       "label_en": "in-commuters",
       "tabelle_en": "Table 504",
-      "stand_en": "30.06.2024"
+      "stand_en": "30.06.2025"
     },
     {
       "wert": "26,8 Mrd. €",
@@ -137,101 +143,101 @@
       "stand_en": "01.01.2026"
     },
     {
-      "wert": "1.726",
+      "wert": "1.741",
       "label": "Unternehmen des Handwerks",
-      "stand": "2023",
+      "stand": "2024",
       "quelle": "jb5",
       "tabelle": "Tabelle 527",
-      "wert_en": "1,726",
+      "wert_en": "1,741",
       "label_en": "craft businesses",
       "tabelle_en": "Table 527",
-      "stand_en": "2023"
+      "stand_en": "2024"
     },
     {
-      "wert": "38.226",
+      "wert": "38.337",
       "label": "Studierende an neun Hochschulen",
-      "stand": "WS 2024/25",
+      "stand": "WS 2025/26",
       "quelle": "jb8",
       "tabelle": "Tabelle 817",
-      "wert_en": "38,226",
+      "wert_en": "38,337",
       "label_en": "students at nine universities",
       "tabelle_en": "Table 817",
-      "stand_en": "winter semester 2024/25"
+      "stand_en": "winter semester 2025/26"
     },
     {
-      "wert": "18.543",
-      "label": "Beschäftigte in der IT-Dienstleistung, 9,8 % aller Beschäftigten",
-      "stand": "30.06.2024",
+      "wert": "19.049",
+      "label": "Beschäftigte in der IT-Dienstleistung, 9,3 % aller Beschäftigten",
+      "stand": "30.06.2025",
       "quelle": "jb5",
       "tabelle": "Tabelle 508",
-      "wert_en": "18,543",
-      "label_en": "employees in IT services, 9.8% of all employees",
+      "wert_en": "19,049",
+      "label_en": "employees in IT services, 9.3% of all employees",
       "tabelle_en": "Table 508",
-      "stand_en": "30.06.2024"
+      "stand_en": "30.06.2025"
     }
   ],
   "beschaeftigte": {
-    "stand": "30.06.2024",
-    "insgesamt": 189689,
+    "stand": "30.06.2025",
+    "insgesamt": 204617,
     "zeilen": [
       {
+        "label": "Freiberufliche, wissenschaftliche und technische Dienstleistungen",
+        "wert": 32565,
+        "label_en": "Professional, scientific and technical services"
+      },
+      {
         "label": "Handel, Instandhaltung und Reparatur von Kfz",
-        "wert": 24443,
+        "wert": 24753,
         "label_en": "Trade, maintenance and repair of motor vehicles"
       },
       {
         "label": "Gesundheits- und Sozialwesen",
-        "wert": 23613,
+        "wert": 23990,
         "label_en": "Health and social work"
       },
       {
         "label": "Information und Kommunikation",
-        "wert": 23084,
+        "wert": 23557,
         "darunter": {
           "label": "darunter IT-Dienstleistungen",
-          "wert": 18543,
+          "wert": 19049,
           "label_en": "of which IT services"
         },
         "label_en": "Information and communication"
       },
       {
-        "label": "Freiberufliche, wissenschaftliche und technische Dienstleistungen",
-        "wert": 22450,
-        "label_en": "Professional, scientific and technical services"
-      },
-      {
         "label": "Verarbeitendes Gewerbe",
-        "wert": 17673,
+        "wert": 17820,
         "label_en": "Manufacturing"
       },
       {
         "label": "Öffentliche Verwaltung, Sozialversicherung",
-        "wert": 14216,
+        "wert": 14887,
         "label_en": "Public administration, social security"
       },
       {
         "label": "Sonstige Unternehmensdienstleister",
-        "wert": 12004,
+        "wert": 13198,
         "label_en": "Other business services"
       },
       {
         "label": "Verkehr und Lagerei",
-        "wert": 11476,
+        "wert": 12304,
         "label_en": "Transport and storage"
       },
       {
         "label": "Finanz- und Versicherungsdienstleister",
-        "wert": 10467,
+        "wert": 10863,
         "label_en": "Financial and insurance services"
       },
       {
         "label": "Baugewerbe",
-        "wert": 7132,
+        "wert": 7021,
         "label_en": "Construction"
       },
       {
         "label": "Übrige Wirtschaftsabschnitte",
-        "wert": 23131,
+        "wert": 23659,
         "rest": true,
         "label_en": "Other sections of the economy"
       }
@@ -293,7 +299,7 @@
   "hochschulen": [
     {
       "name": "Karlsruher Institut für Technologie (KIT)",
-      "studierende": 22761,
+      "studierende": 23083,
       "faecher": "Architektur, Bau-, Geo- und Umweltwissenschaften, Chemie und Biowissenschaften, Chemieingenieurwesen, Elektrotechnik, Informatik, Maschinenbau, Mathematik, Physik, Wirtschafts-, Geistes- und Sozialwissenschaften; 112 Studiengänge im Wintersemester 2025/26",
       "quelle": "kitFlyer",
       "name_en": "Karlsruhe Institute of Technology (KIT)",
@@ -301,7 +307,7 @@
     },
     {
       "name": "Hochschule Karlsruhe (HKA)",
-      "studierende": 7183,
+      "studierende": 7088,
       "faecher": "Architektur und Bauwesen, Elektro- und Informationstechnik, Informatik und Wirtschaftsinformatik, Informationsmanagement und Medien, Maschinenbau und Mechatronik, Wirtschaft; sechs Fakultäten",
       "quelle": "hka",
       "name_en": "Karlsruhe University of Applied Sciences (HKA)",
@@ -309,12 +315,12 @@
     },
     {
       "name": "Pädagogische Hochschule Karlsruhe",
-      "studierende": 3419,
+      "studierende": 3354,
       "name_en": "Karlsruhe University of Education"
     },
     {
       "name": "Duale Hochschule Baden-Württemberg Karlsruhe",
-      "studierende": 3106,
+      "studierende": 3119,
       "faecher": "Gesundheit, Technik und Wirtschaft; 19 duale Studiengänge",
       "quelle": "dhbw",
       "name_en": "Baden-Württemberg Cooperative State University Karlsruhe (DHBW)",
@@ -322,27 +328,27 @@
     },
     {
       "name": "Hochschule für Musik Karlsruhe",
-      "studierende": 572,
+      "studierende": 556,
       "name_en": "Karlsruhe University of Music"
     },
     {
-      "name": "Staatliche Hochschule für Gestaltung Karlsruhe",
-      "studierende": 368,
-      "name_en": "Karlsruhe University of Arts and Design (HfG)"
-    },
-    {
       "name": "Staatliche Akademie der Bildenden Künste Karlsruhe",
-      "studierende": 366,
+      "studierende": 377,
       "name_en": "State Academy of Fine Arts Karlsruhe"
     },
     {
+      "name": "Staatliche Hochschule für Gestaltung Karlsruhe",
+      "studierende": 359,
+      "name_en": "Karlsruhe University of Arts and Design (HfG)"
+    },
+    {
       "name": "FOM Hochschule für Oekonomie & Management (privat)",
-      "studierende": 260,
+      "studierende": 249,
       "name_en": "FOM University of Applied Sciences for Economics & Management (private)"
     },
     {
       "name": "Karlshochschule International University (privat)",
-      "studierende": 191,
+      "studierende": 152,
       "name_en": "Karlshochschule International University (private)"
     }
   ],
@@ -499,14 +505,14 @@
     },
     {
       "org": "Handwerkskammer Karlsruhe",
-      "wert": "15.899",
-      "text": "tätige Personen in 1.726 Unternehmen des Handwerks, 2,34 Mrd. € Umsatz",
-      "stand": "2023",
+      "wert": "18.903",
+      "text": "tätige Personen in 1.741 Unternehmen des Handwerks, 2,30 Mrd. € Umsatz",
+      "stand": "2024",
       "quelle": "jb5",
       "tabelle": "Tabelle 527",
       "org_en": "Handwerkskammer Karlsruhe (Chamber of Crafts)",
-      "wert_en": "15,899",
-      "text_en": "people working in 1,726 craft businesses, €2.34 bn turnover",
+      "wert_en": "18,903",
+      "text_en": "people working in 1,741 craft businesses, €2.30 bn turnover",
       "tabelle_en": "Table 527"
     },
     {
@@ -521,14 +527,14 @@
     },
     {
       "org": "Badischer Sportbund Nord",
-      "wert": "104.611",
-      "text": "Mitglieder in Karlsruher Sportvereinen, aktive und passive",
-      "stand": "2025",
+      "wert": "111.990",
+      "text": "Mitglieder in Karlsruher Sportvereinen, aktive und passive, in 447 Vereinen und Abteilungen",
+      "stand": "2026",
       "quelle": "jb9",
       "tabelle": "Tabelle 926",
       "org_en": "Badischer Sportbund Nord (regional sports federation)",
-      "wert_en": "104,611",
-      "text_en": "members of Karlsruhe sports clubs, active and passive",
+      "wert_en": "111,990",
+      "text_en": "members of Karlsruhe sports clubs, active and passive, in 447 clubs and club sections",
       "tabelle_en": "Table 926"
     },
     {
@@ -542,5 +548,21 @@
       "text_en": "retail centrality (national average 100), €2,421 m retail turnover"
     }
   ],
-  "_hinweis_en": "Felder mit der Endung _en sind die englischen Fassungen für /en/karlsruhe/. Zahlen dort im englischen Format. Quellennamen bleiben im Original."
+  "_hinweis_en": "Felder mit der Endung _en sind die englischen Fassungen für /en/karlsruhe/. Zahlen dort im englischen Format. Quellennamen bleiben im Original.",
+  "handwerk": {
+    "jahr": "2024",
+    "unternehmen": 1741,
+    "personen": 18903,
+    "umsatz": "2,30 Mrd. €",
+    "umsatz_en": "€2.30 bn",
+    "gruppe": "Ausbaugewerbe",
+    "gruppe_en": "finishing trades",
+    "gruppe_anzahl": 635,
+    "quelle": "jb5",
+    "tabelle": "Tabelle 527"
+  },
+  "semester": {
+    "de": "WS 2025/26",
+    "en": "winter semester 2025/26"
+  }
 }
