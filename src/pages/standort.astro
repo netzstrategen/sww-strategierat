@@ -14,7 +14,9 @@ const uMax = Math.max(...u.zeilen.map((z) => z.wert));
 const hTotal = d.hochschulen.reduce((n, h) => n + h.studierende, 0);
 const ikt = b.zeilen.find((z) => z.label.startsWith('Information'))!.wert;
 const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
-const it = b.zeilen.find((z) => z.darunter)!.darunter!.wert;
+const it = b.zeilen.find((z) => z.label.startsWith('Information'))!.darunter!.wert;
+const fr = d.fachrichtungen;
+const frMax = Math.max(...fr.zeilen.map((z) => z.wert));
 const hw = d.handwerk;
 const sem = d.semester;
 ---
@@ -107,6 +109,18 @@ const sem = d.semester;
       </tbody>
     </table></div>
     <p class="cap src-line">Studierende: <a href={q('jb8').url}>{q('jb8').name}, Tabelle 817</a>. Fachrichtungen nach den Angaben der Hochschulen.</p>
+
+    <div class="shead" style="margin-top:56px"><h3 class="gh">Studierende nach Fachrichtung</h3><p>Ausgewählte Fachrichtungen an KIT, Hochschule Karlsruhe und DHBW, {fr.stand}. Zusammen {de(fr.ausgewaehlt)} von {de(fr.insgesamt)} Studierenden in Karlsruhe ({pct(fr.ausgewaehlt, fr.insgesamt)}&nbsp;%).</p></div>
+    <div class="bars" role="list">
+      {fr.zeilen.map((z) => (
+        <div class="bar-row" role="listitem">
+          <span class="bl">{z.label}</span>
+          <span class="bt"><span class="bf alt" style={`width:${(z.wert / frMax) * 100}%`}></span></span>
+          <span class="bv">{de(z.wert)} <small>{pct(z.wert, fr.insgesamt)}&nbsp;%</small></span>
+        </div>
+      ))}
+    </div>
+    <p class="cap src-line">Quelle: <a href={q(fr.quelle).url}>{q(fr.quelle).name}</a>, nach Angaben der Hochschulen. Anteile bezogen auf alle Studierenden in Karlsruhe.</p>
   </div></section>
 
   <section class="band" id="forschung"><div class="wrap">

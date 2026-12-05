@@ -18,8 +18,8 @@
       "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2026/JB_2026_KAP_9.pdf"
     },
     "duf": {
-      "name": "Stadt Karlsruhe, Daten und Fakten 2025/2026",
-      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2025/2025-26-daten-und-fakten.pdf"
+      "name": "Stadt Karlsruhe, Daten und Fakten 2026/2027",
+      "url": "https://web6.karlsruhe.de/Stadtentwicklung/statistik/pdf/2026/2026-27-daten-und-fakten.pdf"
     },
     "ihkKurz": {
       "name": "IHK Karlsruhe, IHK-Bezirk Karlsruhe in Kürze",
@@ -183,7 +183,12 @@
       {
         "label": "Freiberufliche, wissenschaftliche und technische Dienstleistungen",
         "wert": 32565,
-        "label_en": "Professional, scientific and technical services"
+        "label_en": "Professional, scientific and technical services",
+        "darunter": {
+          "label": "darunter Forschung und Entwicklung",
+          "wert": 12362,
+          "label_en": "of which research and development"
+        }
       },
       {
         "label": "Handel, Instandhaltung und Reparatur von Kfz",
@@ -355,9 +360,9 @@
   "forschung": [
     {
       "name": "Karlsruher Institut für Technologie (KIT), Campus Süd",
-      "zusatz": "mit den KIT-Zentren, unter anderem Energie, Mobilitätssysteme sowie Klima und Umwelt",
+      "zusatz": "mit neun KIT-Zentren, unter anderem Energie, Mobilitätssysteme sowie Klima, Umwelt und Ressourcen",
       "name_en": "Karlsruhe Institute of Technology (KIT), Campus South",
-      "zusatz_en": "with the KIT Centers, including Energy, Mobility Systems and Climate and Environment"
+      "zusatz_en": "with nine KIT Centers, including Energy, Mobility Systems and Climate, Environment and Resources"
     },
     {
       "name": "Fraunhofer-Institut für Optronik, Systemtechnik und Bildauswertung (IOSB)",
@@ -402,8 +407,8 @@
       "name_en": "TZW: DVGW Water Technology Center"
     },
     {
-      "name": "ZKM | Zentrum für Kunst und Medien, Badische Landesbibliothek, Badisches Landesmuseum, Staatliches Museum für Naturkunde",
-      "name_en": "ZKM | Center for Art and Media, Baden State Library, Baden State Museum, State Museum of Natural History"
+      "name": "ZKM | Zentrum für Kunst und Medien, Badische Landesbibliothek, Badisches Landesmuseum, Staatliches Museum für Naturkunde, Max-Reger-Institut, Zoologischer Stadtgarten",
+      "name_en": "ZKM | Center for Art and Media, Baden State Library, Baden State Museum, State Museum of Natural History, Max Reger Institute, Karlsruhe Zoo"
     }
   ],
   "transfer": [
@@ -564,5 +569,54 @@
   "semester": {
     "de": "WS 2025/26",
     "en": "winter semester 2025/26"
+  },
+  "fachrichtungen": {
+    "stand": "WS 2025/26",
+    "stand_en": "winter semester 2025/26",
+    "quelle": "duf",
+    "insgesamt": 38337,
+    "ausgewaehlt": 31103,
+    "zeilen": [
+      {
+        "label": "Informatik und Wirtschaftsinformatik",
+        "label_en": "Computer science and business informatics",
+        "wert": 6282
+      },
+      {
+        "label": "Maschinenbau und Mechatronik",
+        "label_en": "Mechanical engineering and mechatronics",
+        "wert": 5988
+      },
+      {
+        "label": "Wirtschaftswissenschaften",
+        "label_en": "Economics and business",
+        "wert": 5783
+      },
+      {
+        "label": "Architektur, Bauwesen, Geo- und Umweltwissenschaften",
+        "label_en": "Architecture, civil engineering, geo and environmental sciences",
+        "wert": 4652
+      },
+      {
+        "label": "Physik, Chemie und Biowissenschaften",
+        "label_en": "Physics, chemistry and biosciences",
+        "wert": 4212
+      },
+      {
+        "label": "Elektro- und Informationstechnik",
+        "label_en": "Electrical engineering and information technology",
+        "wert": 2922
+      },
+      {
+        "label": "Mathematik",
+        "label_en": "Mathematics",
+        "wert": 754
+      },
+      {
+        "label": "Medien",
+        "label_en": "Media",
+        "wert": 510
+      }
+    ]
   }
 }
