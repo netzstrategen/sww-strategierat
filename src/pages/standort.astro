@@ -134,7 +134,7 @@ const sem = d.semester;
   </div></section>
 
   <section class="band" id="transfer"><div class="wrap">
-    <div class="shead"><p class="over">Von der Forschung in die Wirtschaft</p><h2>Ausgründungen, Partnerschaften, Erträge</h2><p class="lead">Transferzahlen veröffentlichen bisher nur einzelne Einrichtungen. Wo eine Zahl alle Standorte einer Einrichtung umfasst, steht das dabei. Gründungen aus dem CyberLab stehen bei den Verbänden im Rat.</p></div>
+    <div class="shead"><p class="over">Von der Forschung in die Wirtschaft</p><h2>Ausgründungen, Gründungszentren, Partnerschaften</h2><p class="lead">Zahlen der Forschungseinrichtungen und der Gründungs- und Technologiezentren in der Stadt. Wo eine Zahl alle Standorte einer Einrichtung umfasst, steht das dabei. Gründungen aus dem CyberLab stehen bei den Verbänden im Rat.</p></div>
     <div class="tcards three">
       {d.transfer.map((t) => (
         <article class="tcard"><b>{t.wert}</b><p>{t.text}</p><p class="cap">Stand {t.stand} · <a href={q(t.quelle).url}>{q(t.quelle).name}</a></p></article>

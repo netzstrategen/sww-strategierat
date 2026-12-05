@@ -137,7 +137,7 @@ const sem = d.semester;
   </div></section>
 
   <section class="band" id="transfer"><div class="wrap">
-    <div class="shead"><p class="over">From research to business</p><h2>Spin-offs, partnerships, revenue</h2><p class="lead">So far, only some institutions publish transfer figures. Where a figure covers all sites of an institution, this is stated. Start-ups from CyberLab are listed under the associations on the council.</p></div>
+    <div class="shead"><p class="over">From research to business</p><h2>Spin-offs, start-up centres, partnerships</h2><p class="lead">Figures from research institutions and from the start-up and technology centres in the city. Where a figure covers all sites of an institution, this is stated. Start-ups from CyberLab are listed under the associations on the council.</p></div>
     <div class="tcards three">
       {d.transfer.map((t) => (
         <article class="tcard"><b>{t.wert_en}</b><p>{t.text_en}</p><p class="cap">As of {t.stand_en} · <a href={q(t.quelle).url}>{q(t.quelle).name}</a></p></article>

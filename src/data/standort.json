@@ -422,6 +422,33 @@
       "stand_en": "2025, all KIT sites"
     },
     {
+      "wert": "über 440",
+      "text": "Unternehmen hat die Technologiefabrik seit 1983 betreut, dabei sind mehr als 7.000 hochqualifizierte Arbeitsplätze entstanden. Heute sind dort über 80 Unternehmen ansässig.",
+      "stand": "2026",
+      "quelle": "duf",
+      "wert_en": "440+",
+      "text_en": "companies have been supported by the Technologiefabrik since 1983, creating more than 7,000 highly qualified jobs. Today it is home to over 80 companies.",
+      "stand_en": "2026"
+    },
+    {
+      "wert": "4.500",
+      "text": "Mitarbeitende in rund 60 Unternehmen auf dem Teil des Technologieparks Karlsruhe, den die Technologiepark Karlsruhe GmbH betreibt",
+      "stand": "August 2026",
+      "quelle": "duf",
+      "wert_en": "4,500",
+      "text_en": "employees in around 60 companies on the part of the Technologiepark Karlsruhe run by Technologiepark Karlsruhe GmbH",
+      "stand_en": "August 2026"
+    },
+    {
+      "wert": "193",
+      "text": "Gründungen mit über 500 Arbeitsplätzen aus dem Gründungszentrum „Perfekt Futur“ und dem Expansionszentrum „FUX“ im Kreativpark Alter Schlachthof",
+      "stand": "2026",
+      "quelle": "duf",
+      "wert_en": "193",
+      "text_en": "start-ups with more than 500 jobs from the “Perfekt Futur” start-up centre and the “FUX” expansion centre in the Kreativpark Alter Schlachthof",
+      "stand_en": "2026"
+    },
+    {
       "wert": "134",
       "text": "kleine und mittlere Unternehmen arbeiten mit dem FZI als Partner in Verbundprojekten",
       "stand": "2025",
