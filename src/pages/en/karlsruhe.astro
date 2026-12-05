@@ -17,6 +17,11 @@ const uMax = Math.max(...u.zeilen.map((z) => z.wert));
 const hTotal = d.hochschulen.reduce((s, h) => s + h.studierende, 0);
 const ikt = b.zeilen.find((z) => z.label.startsWith('Information'))!.wert;
 const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
+const it = b.zeilen.find((z) => z.label.startsWith('Information'))!.darunter!.wert;
+const fr = d.fachrichtungen;
+const frMax = Math.max(...fr.zeilen.map((z) => z.wert));
+const hw = d.handwerk;
+const sem = d.semester;
 ---
 <Base title="Karlsruhe in figures" description="Business, science and research in the city of Karlsruhe in figures: employment, companies, universities, research, transfer and rankings, each figure with its date and source.">
   <section class="phead inv"><div class="wrap">
@@ -30,15 +35,15 @@ const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
       <p class="over">Overview</p>
       <h2>A city of technology and knowledge</h2>
       <div class="prose" style="margin-top:20px">
-        <p>Almost one in four employees subject to social insurance contributions in Karlsruhe works in information and communication or in professional, scientific and technical services ({pct(ikt + fwt, b.insgesamt)}%). IT services alone employ {n(18543)} people.</p>
+        <p>More than one in four employees subject to social insurance contributions in Karlsruhe works in information and communication or in professional, scientific and technical services ({pct(ikt + fwt, b.insgesamt)}%). IT services alone employ {n(it)} people.</p>
         <p>Nine universities with {n(hTotal)} students and numerous research institutions are located within the city limits. They give rise to new companies: for 2025, KIT reports 68 spin-offs and start-ups across all its sites.</p>
         <p>This page does not replace official statistics. It brings together what is otherwise scattered and refers to the original for everything else. Most sources are in German.</p>
       </div>
     </div>
     <div class="facts" aria-label="Karlsruhe at a glance">
-      <div class="fact"><b>9</b><span>universities with {n(hTotal)} students (winter semester 2024/25)</span></div>
+      <div class="fact"><b>9</b><span>universities with {n(hTotal)} students ({sem.en})</span></div>
       <div class="fact"><b>{n(u.insgesamt)}</b><span>companies belonging to the IHK ({when(u.stand)})</span></div>
-      <div class="fact"><b>9.8%</b><span>of employees work in IT services ({when(b.stand)})</span></div>
+      <div class="fact"><b>{pct(it, b.insgesamt)}%</b><span>of employees work in IT services ({when(b.stand)})</span></div>
     </div>
   </div></section>
 
@@ -91,22 +96,34 @@ const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
     <p class="cap src-line">Source: <a href={q('ihkUnt').url} hreflang="de">{q('ihkUnt').name}</a>.</p>
 
     <div class="note-key">
-      <p><strong>Crafts:</strong> {n(1726)} craft businesses with {n(15899)} people working in them and €2.34&nbsp;bn turnover (2023). The largest group is the finishing trades with 654 businesses. Source: <a href={q('jb5').url} hreflang="de">{q('jb5').name}, Table 527</a>.</p>
+      <p><strong>Crafts:</strong> {n(hw.unternehmen)} craft businesses with {n(hw.personen)} people working in them and {hw.umsatz_en} turnover ({hw.jahr}). The largest group is the {hw.gruppe_en} with {n(hw.gruppe_anzahl)} businesses. Source: <a href={q(hw.quelle).url} hreflang="de">{q(hw.quelle).name}, {hw.tabelle.replace('Tabelle', 'Table')}</a>.</p>
     </div>
   </div></section>
 
   <section class="band" id="universities"><div class="wrap">
     <div class="shead"><p class="over">Universities and study</p><h2>Nine universities, {n(hTotal)} students</h2><p class="lead">From engineering and computer science through business to music, design and fine arts.</p></div>
     <div class="tw"><table class="stack-m">
-      <thead><tr><th scope="col">University</th><th scope="col" class="num">Students, winter semester 2024/25</th><th scope="col">Fields of study</th></tr></thead>
+      <thead><tr><th scope="col">University</th><th scope="col" class="num">Students, {sem.en}</th><th scope="col">Fields of study</th></tr></thead>
       <tbody>
         {d.hochschulen.map((h) => (
-          <tr><td class="nm wrap-nm">{h.name_en}</td><td class="num" data-l="Students, winter semester 2024/25">{n(h.studierende)}</td><td class="opt">{h.faecher_en ? <>{h.faecher_en} (<a href={q(h.quelle!).url}>source</a>)</> : <span class="muted" aria-label="not stated">–</span>}</td></tr>
+          <tr><td class="nm wrap-nm">{h.name_en}</td><td class="num" data-l={`Students, ${sem.en}`}>{n(h.studierende)}</td><td class="opt">{h.faecher_en ? <>{h.faecher_en} (<a href={q(h.quelle!).url}>source</a>)</> : <span class="muted" aria-label="not stated">–</span>}</td></tr>
         ))}
         <tr class="sum"><td class="nm">Total</td><td class="num">{n(hTotal)}</td><td></td></tr>
       </tbody>
     </table></div>
     <p class="cap src-line">Students: <a href={q('jb8').url} hreflang="de">{q('jb8').name}, Table 817</a>. Fields of study as published by the universities.</p>
+
+    <div class="shead" style="margin-top:56px"><h3 class="gh">Students by field of study</h3><p>Selected fields at KIT, Karlsruhe University of Applied Sciences and DHBW, {fr.stand_en}. Together {n(fr.ausgewaehlt)} of {n(fr.insgesamt)} students in Karlsruhe ({pct(fr.ausgewaehlt, fr.insgesamt)}%).</p></div>
+    <div class="bars" role="list">
+      {fr.zeilen.map((z) => (
+        <div class="bar-row" role="listitem">
+          <span class="bl">{z.label_en}</span>
+          <span class="bt"><span class="bf alt" style={`width:${(z.wert / frMax) * 100}%`}></span></span>
+          <span class="bv">{n(z.wert)} <small>{pct(z.wert, fr.insgesamt)}%</small></span>
+        </div>
+      ))}
+    </div>
+    <p class="cap src-line">Source: <a href={q(fr.quelle).url} hreflang="de">{q(fr.quelle).name}</a>, based on figures from the universities. Shares refer to all students in Karlsruhe.</p>
   </div></section>
 
   <section class="band" id="research"><div class="wrap">
@@ -120,7 +137,7 @@ const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
   </div></section>
 
   <section class="band" id="transfer"><div class="wrap">
-    <div class="shead"><p class="over">From research to business</p><h2>Spin-offs, partnerships, revenue</h2><p class="lead">So far, only some institutions publish transfer figures. Where a figure covers all sites of an institution, this is stated. Start-ups from CyberLab are listed under the associations on the council.</p></div>
+    <div class="shead"><p class="over">From research to business</p><h2>Spin-offs, start-up centres, partnerships</h2><p class="lead">Figures from research institutions and from the start-up and technology centres in the city. Where a figure covers all sites of an institution, this is stated. Start-ups from CyberLab are listed under the associations on the council.</p></div>
     <div class="tcards three">
       {d.transfer.map((t) => (
         <article class="tcard"><b>{t.wert_en}</b><p>{t.text_en}</p><p class="cap">As of {t.stand_en} · <a href={q(t.quelle).url}>{q(t.quelle).name}</a></p></article>
@@ -155,7 +172,7 @@ const fwt = b.zeilen.find((z) => z.label.startsWith('Freiberufliche'))!.wert;
     <dl class="faq">
       <div><dt>Universities</dt><dd>Depending on the source, more than nine universities are mentioned. The leaflet “Daten und Fakten” also lists the state seminars for teacher training and the students of the FernUniversität in Hagen. This page counts the nine universities for which the Statistical Yearbook reports students.</dd></div>
       <div><dt>Companies and businesses</dt><dd>The IHK counts the companies belonging to it, the crafts statistics count craft businesses. The two counts may overlap and are therefore not added together.</dd></div>
-      <div><dt>Employees</dt><dd>For 30 June 2025, the IHK already reports {n(204617)} employees. This page consistently uses the figures of the Statistical Yearbook as of 30 June 2024 so that the total and the sectors match.</dd></div>
+      <div><dt>Residents</dt><dd>This page gives the figure from the city’s own population statistics (main residence). Other sources give higher figures, for example the IHK with 308,632 as of 31 March 2026. The Statistical Yearbook explains that the city’s statistics differ from the official population figure of the state.</dd></div>
       <div><dt>Gross domestic product</dt><dd>The gross domestic product of the districts is recalculated regularly. The figure given is the one calculated as of August 2025.</dd></div>
     </dl>
   </div></section>
